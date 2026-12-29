@@ -7,3 +7,5 @@ __pycache__/
 
 # Downloaded by scripts/benchmark.py
 data/squad-dev-v1.1.json
+
+node_modules

@@ -1,0 +1,26 @@
+{
+  "dataset": "SQuAD 1.1 dev",
+  "chunks": 3359,
+  "questions": 1000,
+  "modes": {
+    "vector": {
+      "recall@1": 0.637,
+      "recall@5": 0.857
+    },
+    "bm25": {
+      "recall@1": 0.749,
+      "recall@5": 0.888
+    },
+    "hybrid": {
+      "recall@1": 0.736,
+      "recall@5": 0.921
+    }
+  },
+  "answers": {
+    "questions": 200,
+    "exact_match": 0.605,
+    "wrongly_declined": 0.095,
+    "off_topic_questions": 20,
+    "off_topic_declined": 0.8
+  }
+}

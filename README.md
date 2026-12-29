@@ -13,6 +13,8 @@ FastAPI · Chroma · sentence-transformers · BM25 hybrid retrieval · Docker
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+**[Try the live demo](https://adityashirsatrao007.github.io/rag-demo/)**: ask 48 Wikipedia articles, or your own PDF, a question. It runs in your browser.
+
 </div>
 
 A production-shaped RAG service that chunks and embeds documents into a **Chroma** vector store, retrieves with **hybrid search (dense + BM25)** to answer questions, and returns every answer with **citations back to the source document**.
@@ -110,11 +112,41 @@ embedder before this setting existed need to be ingested again.
 `scripts/evaluate.py` is a quick check of your own documents: it reports hit-rate
 on `data/eval_questions.json`, which starts with 3 questions over the 2 sample files.
 
+## Live demo
+
+[The demo](https://adityashirsatrao007.github.io/rag-demo/) is a static page, so it
+needs no server or API key. [`demo/rag.js`](demo/rag.js) ports the chunking, BM25 and
+rank fusion above to JavaScript, and quantized all-MiniLM-L6-v2 and DistilBERT models
+run in the browser (about 90 MB, downloaded once). It does not run the FastAPI service
+or an LLM: a reader model copies the answer out of a retrieved passage.
+
+Measured on the demo's own code ([`results/demo.json`](results/demo.json)):
+
+| Check | Result |
+| --- | ---: |
+| Right paragraph in the top 5, hybrid (1,000 SQuAD questions) | 0.921 |
+| Answer matches exactly (200 of those questions) | 0.605 |
+| Answerable questions wrongly declined (same 200) | 0.095 |
+| Off-topic questions declined (20 written by hand) | 0.80 |
+
+Retrieval is a little below the table above because the models are quantized and the
+question sample differs. The cut-off for declining was tuned with the same 20 off-topic
+questions, so expect less on new ones.
+
+```bash
+npm install --no-save @huggingface/transformers@4.4.0
+node scripts/build_demo.mjs data/squad-dev-v1.1.json  # rebuild the index and results
+python -m http.server --directory demo                # open http://localhost:8000
+```
+
+The indexed text in `demo/data/` is from SQuAD 1.1 (CC BY-SA 4.0), not MIT.
+
 ## Project layout
 
 ```
 app/                 FastAPI application (ingest, ask, RAG orchestration)
-scripts/             CLI entry points (ingest, evaluate, benchmark)
+demo/                Live demo that runs in the browser
+scripts/             CLI entry points (ingest, evaluate, benchmark, build_demo)
 results/             Benchmark output
 data/                sample documents + evaluation question set
 tests/               RAG and retrieval tests (run in CI)
