@@ -1,7 +1,7 @@
 """Document chunking, embedding, and vector-store ingestion."""
 
 import os
-import time
+import zlib
 
 import chromadb
 from chromadb.utils import embedding_functions
@@ -41,7 +41,9 @@ class TFEmbeddingFunction:
     def _embed(self, text: str):
         vec = self._np.zeros(self.dim, dtype="float32")
         for t in self._tokens(text):
-            vec[hash(t) % self.dim] += 1.0
+            # crc32, not hash(): Python salts str hashes per process, so a store
+            # written by one process would be unreadable by the next.
+            vec[zlib.crc32(t.encode("utf-8")) % self.dim] += 1.0
         norm = self._np.linalg.norm(vec)
         return (vec / norm) if norm > 0 else vec
 
@@ -62,8 +64,19 @@ class TFEmbeddingFunction:
 
 
 def get_embedding_function():
-    """Prefer sentence-transformers; fall back to a zero-download embedder so
-    the project runs offline without the heavy torch dependency."""
+    """Pick the embedder named by ``EMBEDDER``.
+
+    - ``auto`` (default): sentence-transformers if installed, else hashing
+    - ``onnx``: all-MiniLM-L6-v2 through Chroma's ONNX runtime, without torch
+    - ``hash``: offline character n-gram hashing, no download
+    """
+    choice = os.getenv("EMBEDDER", "auto").lower()
+    if choice == "hash":
+        return TFEmbeddingFunction()
+    if choice == "onnx":
+        return embedding_functions.ONNXMiniLM_L6_V2()
+    if choice != "auto":
+        raise ValueError(f"EMBEDDER must be auto, onnx or hash, not {choice!r}")
     try:
         import sentence_transformers  # noqa: F401
 
@@ -106,11 +119,21 @@ class Ingester:
         return [c for c in chunks if len(c) > 40]
 
     def ingest_file(self, path: str, source_id: str) -> int:
-        text = self._read_file(path)
+        return self.ingest_text(self._read_file(path), source_id)
+
+    def ingest_text(self, text: str, source_id: str) -> int:
         chunks = self._chunk(text)
-        ids = [f"{source_id}-{i}" for i in range(len(chunks))]
-        if not ids:
+        # Replace the source's old chunks, so re-ingesting an edited or shortened
+        # file leaves nothing stale behind.
+        self.collection.delete(where={"source": source_id})
+        if not chunks:
             return 0
+        # The checksum makes edited text a new id, which tells the engine's
+        # cached keyword index to rebuild.
+        ids = [
+            f"{source_id}-{i}-{zlib.crc32(c.encode('utf-8')):08x}"
+            for i, c in enumerate(chunks)
+        ]
         self.collection.add(
             ids=ids,
             documents=chunks,

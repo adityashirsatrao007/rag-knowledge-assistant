@@ -1,19 +1,35 @@
 """Hybrid retrieval + generation engine.
 
-Vector search (Chroma) fused with BM25 keyword search, then an LLM provider.
+Vector search (Chroma) and BM25 keyword search, combined with reciprocal rank
+fusion, then an LLM provider.
 Falls back to an extractive answerer when no API key is configured so the
 project is always demonstrable.
 """
 
-import os
+import re
 import time
-from collections import Counter
 
 import chromadb
-from chromadb.utils import embedding_functions
 from rank_bm25 import BM25Okapi
 
 from app.ingest import get_embedding_function
+
+RETRIEVAL_MODES = ("hybrid", "vector", "bm25")
+RRF_K = 60  # constant from Cormack et al., 2009
+CANDIDATES = 50
+
+
+def tokenize(text: str) -> list[str]:
+    return re.findall(r"\w+", text.lower())
+
+
+def reciprocal_rank_fusion(rankings: list[list[str]], k: int = RRF_K) -> list[str]:
+    """Order ids by the sum of 1 / (k + rank) over every ranking they appear in."""
+    scores: dict[str, float] = {}
+    for ranking in rankings:
+        for rank, doc_id in enumerate(ranking, start=1):
+            scores[doc_id] = scores.get(doc_id, 0.0) + 1.0 / (k + rank)
+    return sorted(scores, key=scores.get, reverse=True)
 
 
 class RAGEngine:
@@ -27,6 +43,8 @@ class RAGEngine:
         self.api_key = llm_api_key
         self.base_url = llm_base_url
         self.model = llm_model or "gpt-4o-mini"
+        self._bm25 = None
+        self._bm25_ids: list[str] = []
 
     def close(self):
         try:
@@ -35,26 +53,45 @@ class RAGEngine:
             pass
 
     def _bm25_index(self):
-        data = self.collection.get(include=["documents"])
-        tokenized = [d.lower().split() for d in data["documents"]]
-        return BM25Okapi(tokenized), data
+        """Build the keyword index, and rebuild it only when the store changes."""
+        ids = self.collection.get(include=[])["ids"]
+        if self._bm25 is None or ids != self._bm25_ids:
+            data = self.collection.get(include=["documents"])
+            self._bm25_ids = data["ids"]
+            self._bm25 = BM25Okapi([tokenize(d) for d in data["documents"]])
+        return self._bm25, self._bm25_ids
 
-    def _retrieve(self, query: str, k: int = 5):
+    def _vector_ranking(self, query: str, n: int) -> list[str]:
+        n = min(n, self.collection.count())
+        return self.collection.query(query_texts=[query], n_results=n, include=[])["ids"][0]
+
+    def _bm25_ranking(self, query: str, n: int) -> list[str]:
+        bm25, ids = self._bm25_index()
+        scores = bm25.get_scores(tokenize(query))
+        ranked = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:n]
+        return [ids[i] for i in ranked if scores[i] > 0]
+
+    def _retrieve(self, query: str, k: int = 5, mode: str = "hybrid"):
+        if mode not in RETRIEVAL_MODES:
+            raise ValueError(f"mode must be one of {RETRIEVAL_MODES}, not {mode!r}")
         start = time.perf_counter()
-        vector_hits = self.collection.query(
-            query_texts=[query], n_results=max(k * 2, 10)
-        )
-        bm25, data = self._bm25_index()
-        scores = bm25.get_scores(query.lower().split())
-        ranked = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:k]
-        bm25_docs = [data["documents"][i] for i in ranked if scores[i] > 0]
-
-        fused: dict[str, tuple[str, str]] = {}
-        for i, doc in enumerate(vector_hits["documents"][0]):
-            fused[doc] = (doc, vector_hits["metadatas"][0][i].get("source", "unknown"))
-        for doc in bm25_docs:
-            fused.setdefault(doc, (doc, "keyword"))
-        top = [{"text": t, "source": s} for t, s in list(fused.values())[:k]]
+        if self.collection.count() == 0:
+            return [], 0.0
+        n = max(CANDIDATES, k)
+        rankings = []
+        if mode in ("hybrid", "vector"):
+            rankings.append(self._vector_ranking(query, n))
+        if mode in ("hybrid", "bm25"):
+            rankings.append(self._bm25_ranking(query, n))
+        ids = reciprocal_rank_fusion(rankings)[:k]
+        top = []
+        if ids:
+            data = self.collection.get(ids=ids, include=["documents", "metadatas"])
+            found = dict(zip(data["ids"], zip(data["documents"], data["metadatas"])))
+            top = [
+                {"text": found[i][0], "source": found[i][1].get("source", "unknown")}
+                for i in ids
+            ]
         elapsed_ms = (time.perf_counter() - start) * 1000
         return top, elapsed_ms
 

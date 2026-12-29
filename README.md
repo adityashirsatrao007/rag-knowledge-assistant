@@ -27,18 +27,18 @@ Works offline out of the box: it prefers `sentence-transformers` embeddings when
 
 ## Features
 
-- **Hybrid retrieval** — vector similarity + BM25 lexical scoring, reranked before generation
-- **Grounded answers** — every response carries source citations and metadata filters
+- **Hybrid retrieval** — vector similarity and BM25 keyword scoring, combined with reciprocal rank fusion ([measured below](#evaluation))
+- **Grounded answers** — every response carries source citations
 - **Pluggable LLM layer** — OpenAI, any OpenAI-compatible API, or a free local extractive answerer
-- **RAG evaluation harness** — `scripts/evaluate.py` scores retrieval hit-rate against `data/eval_questions.json`, the committed starter set
-- **Production shape** — FastAPI, async, streaming responses, Docker + docker-compose
+- **Retrieval benchmark** — `scripts/benchmark.py` scores vector, BM25 and hybrid search on 1,000 SQuAD questions
+- **Production shape** — FastAPI service, Docker + docker-compose, tests in CI
 
 ## Architecture
 
 ```
 docs/ ──▶ chunker ──▶ embedder ──▶ Chroma vector store
                                        │
-ask ──▶ retrieve (vector + BM25) ──▶ rerank ──▶ LLM ──▶ answer + citations
+ask ──▶ retrieve (vector + BM25) ──▶ rank fusion ──▶ LLM ──▶ answer + citations
 ```
 
 ## Quick start
@@ -73,15 +73,53 @@ Set `OPENAI_API_KEY` (or `LLM_BASE_URL` for any OpenAI-compatible endpoint) to u
 
 ## Evaluation
 
-`scripts/evaluate.py` reports retrieval hit-rate against `data/eval_questions.json`. The committed starter set is 3 questions over the 2 documents in `data/sample_docs/`; add to both files to measure a larger corpus.
+1,000 questions sampled from SQuAD 1.1 dev, searched against all 2,067 of its
+paragraphs. A question counts when its own paragraph is found.
+
+| Embedder | Search | Recall@1 (95% interval) | Recall@5 | MRR@10 |
+| --- | --- | --- | ---: | ---: |
+| any | BM25 only | 0.752 (0.725 to 0.778) | 0.911 | 0.823 |
+| all-MiniLM-L6-v2 | vector only | 0.647 (0.619 to 0.677) | 0.890 | 0.754 |
+| all-MiniLM-L6-v2 | **hybrid** | **0.756 (0.730 to 0.784)** | **0.948** | **0.842** |
+| offline hashing | vector only | 0.412 (0.381 to 0.443) | 0.601 | 0.492 |
+| offline hashing | hybrid | 0.513 (0.481 to 0.546) | 0.740 | 0.620 |
+
+- With a real embedding model, hybrid search finds the right paragraph in the top
+  five more often than either method alone. At rank one it only ties BM25.
+- The offline hashing embedder is a convenience for running without downloads. It
+  drags hybrid search below plain BM25, so don't use it where quality matters.
+- SQuAD questions were written while looking at the paragraph, so they share words
+  with it. That favours BM25 more than real user questions would.
+
+```bash
+EMBEDDER=onnx python scripts/benchmark.py --out results/squad-onnx.json
+```
+
+The script downloads SQuAD (CC BY-SA 4.0) on first use. Raw results are in
+[`results/`](results/).
+
+### Choosing the embedder
+
+| `EMBEDDER` | What runs |
+| --- | --- |
+| `auto` (default) | all-MiniLM-L6-v2 if `sentence-transformers` is installed, otherwise hashing |
+| `onnx` | all-MiniLM-L6-v2 through ONNX Runtime, without torch (79 MB download). With `tokenizers` 1.0 it fails on Chroma 1.5.9; use `pip install "tokenizers<0.22"` |
+| `hash` | Offline hashing, no download |
+
+Use the same setting for ingesting and asking. Stores built with the hashing
+embedder before this setting existed need to be ingested again.
+
+`scripts/evaluate.py` is a quick check of your own documents: it reports hit-rate
+on `data/eval_questions.json`, which starts with 3 questions over the 2 sample files.
 
 ## Project layout
 
 ```
 app/                 FastAPI application (ingest, ask, RAG orchestration)
-scripts/             CLI entry points (ingest, evaluate)
+scripts/             CLI entry points (ingest, evaluate, benchmark)
+results/             Benchmark output
 data/                sample documents + evaluation question set
-tests/               RAG smoke tests (run in CI)
+tests/               RAG and retrieval tests (run in CI)
 ```
 
 ## License

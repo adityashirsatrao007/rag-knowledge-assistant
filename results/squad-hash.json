@@ -1,0 +1,37 @@
+{
+  "dataset": "SQuAD 1.1 dev",
+  "embedder": "hash",
+  "documents": 2067,
+  "chunks": 3359,
+  "questions": 1000,
+  "seed": 13,
+  "modes": {
+    "hybrid": {
+      "recall@1": 0.513,
+      "recall@1_ci95": [
+        0.481,
+        0.546
+      ],
+      "recall@5": 0.74,
+      "mrr@10": 0.6195924603174603
+    },
+    "vector": {
+      "recall@1": 0.412,
+      "recall@1_ci95": [
+        0.381,
+        0.443
+      ],
+      "recall@5": 0.601,
+      "mrr@10": 0.49160793650793655
+    },
+    "bm25": {
+      "recall@1": 0.752,
+      "recall@1_ci95": [
+        0.725,
+        0.778
+      ],
+      "recall@5": 0.911,
+      "mrr@10": 0.8228888888888889
+    }
+  }
+}
