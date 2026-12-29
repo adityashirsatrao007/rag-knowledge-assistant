@@ -5,8 +5,6 @@
 **Retrieval-Augmented Generation over your documents, with grounded citations.**
 
 > **⚡ Impact:** runs offline with no model downloads or API keys · hybrid BM25 + dense (Chroma) · every answer grounded with source citations
->
-> 🖥️ **Live demo:** <https://ssl-rob-elected-you.trycloudflare.com> — FastAPI app, interactive `/docs`
 
 FastAPI · Chroma · sentence-transformers · BM25 hybrid retrieval · Docker
 
