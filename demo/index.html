@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG Knowledge Assistant: live demo</title>
+<meta name="description" content="Ask 48 Wikipedia articles, or your own PDF, a question. Hybrid search finds the passages and a small model picks out the answer, all inside your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <a href="https://github.com/adityashirsatrao007">Aditya Shirsatrao</a>
+    <a href="https://github.com/adityashirsatrao007/rag-knowledge-assistant">Source code</a>
+  </header>
+
+  <main>
+    <h1>Ask the documents</h1>
+    <p class="lede" id="lede">Search 48 Wikipedia articles and get an answer with the passage it came from.</p>
+
+    <div class="corpus" role="group" aria-label="What to search">
+      <button type="button" id="use-library" aria-pressed="true">Wikipedia articles</button>
+      <button type="button" id="use-own" aria-pressed="false">Your own files</button>
+    </div>
+
+    <div id="own-panel" class="own" hidden>
+      <label class="drop" for="files"><b>Choose PDF, TXT or Markdown files</b>
+        <span id="file-status">They are read in this tab and never uploaded.</span></label>
+      <input type="file" id="files" accept=".pdf,.txt,.md" multiple>
+    </div>
+
+    <form id="form">
+      <label for="question" class="sr">Your question</label>
+      <input id="question" type="text" autocomplete="off" maxlength="300" placeholder="Type a question" required>
+      <button type="submit" id="ask">Ask</button>
+    </form>
+
+    <div class="examples" id="examples" aria-label="Example questions"></div>
+    <p class="status" id="status" role="status"></p>
+
+    <section id="result" hidden>
+      <div class="answer" id="answer" aria-live="polite"></div>
+      <div class="found">
+        <h2>Passages found</h2>
+        <div class="modes" role="group" aria-label="Search method">
+          <button type="button" data-mode="hybrid" aria-pressed="true">Hybrid</button>
+          <button type="button" data-mode="vector" aria-pressed="false">Meaning</button>
+          <button type="button" data-mode="bm25" aria-pressed="false">Keywords</button>
+        </div>
+      </div>
+      <ol id="passages"></ol>
+    </section>
+
+    <section class="about">
+      <h2>How it works</h2>
+      <p>Your question is compared with every passage by meaning (all-MiniLM-L6-v2 embeddings) and by keywords (BM25). Reciprocal rank fusion merges the two rankings, and a DistilBERT reader picks the answer out of the top five passages. If nothing is similar enough, it says so. That check catches most questions the articles don't cover, not all.</p>
+      <p>On 1,000 test questions, the right paragraph is among the top five 92% of the time. On 200 of them, the short answer matches exactly 61% of the time, so check it against the highlighted passage.</p>
+      <p>This page is a browser version of the project's Python retrieval, so it needs no server. The Python service adds an API, a Chroma store and answers written by any OpenAI-compatible language model.</p>
+      <p class="credit">Wikipedia text comes from the <a href="https://rajpurkar.github.io/SQuAD-explorer/">SQuAD 1.1</a> dev set, split into passages, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. It is a snapshot from 2016.</p>
+    </section>
+  </main>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
