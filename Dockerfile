@@ -5,6 +5,9 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
+# Keep the embedding model in the image, so a container starts without a download.
+RUN python -c "from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2 as E; E()(['warm up'])"
+
 COPY app ./app
 COPY scripts ./scripts
 COPY data ./data

@@ -1,11 +1,7 @@
-import os
+import pytest
 
-os.environ["STORE_PATH"] = "/tmp/rag_smoke"
-
-import pytest  # noqa: E402
-
-from app.ingest import Ingester  # noqa: E402
-from app.rag import RAGEngine  # noqa: E402
+from app.ingest import Ingester
+from app.rag import RAGEngine
 
 
 @pytest.fixture()

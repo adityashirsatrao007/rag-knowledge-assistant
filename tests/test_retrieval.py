@@ -10,11 +10,6 @@ from app.ingest import Ingester, TFEmbeddingFunction, get_embedding_function
 from app.rag import RAGEngine, reciprocal_rank_fusion
 
 
-@pytest.fixture(autouse=True)
-def _offline(monkeypatch):
-    monkeypatch.setenv("EMBEDDER", "hash")
-
-
 def _pad(text):
     return f"{text} This sentence keeps the chunk above the minimum length."
 
@@ -80,3 +75,25 @@ def test_empty_store_and_bad_settings(tmp_path, monkeypatch):
     monkeypatch.setenv("EMBEDDER", "magic")
     with pytest.raises(ValueError, match="EMBEDDER"):
         get_embedding_function()
+
+
+def test_reranker_reorders_only_the_first_candidates(tmp_path, monkeypatch):
+    ing = Ingester(str(tmp_path))
+    ing.ingest_texts({f"n{i:02}.txt": _pad(f"Invoice number {i}.") for i in range(30)})
+    rag = RAGEngine(str(tmp_path))
+    with pytest.raises(ValueError, match="RERANK"):
+        rag._retrieve("invoice", mode="rerank")
+    fused = [h["source"] for h in rag._retrieve("invoice", k=30)[0]]
+    seen = []
+
+    class Reverse:
+        def score(self, question, passages):
+            seen.extend(passages)
+            return list(range(len(passages)))
+
+    rag.reranker = Reverse()
+    hits = [h["source"] for h in rag._retrieve("invoice", k=30)[0]]
+    assert len(seen) == 20
+    assert sorted(hits) == sorted(fused)
+    assert hits[20:] == fused[20:]
+    assert hits[:20] != fused[:20]

@@ -1,0 +1,2059 @@
+{
+  "dataset": "squad, 8 of 48 articles held out",
+  "split": "test",
+  "seed": 13,
+  "embedder": "onnx",
+  "rerank": "on",
+  "providers": [
+    "extractive-fallback"
+  ],
+  "questions_per_kind": 200,
+  "covered": {
+    "right_paragraph_retrieved": {
+      "value": 0.98,
+      "ci95": [
+        0.955,
+        0.995
+      ]
+    },
+    "answered": {
+      "value": 0.84,
+      "ci95": [
+        0.785,
+        0.89
+      ]
+    },
+    "contains_right_answer": {
+      "value": 0.695,
+      "ci95": [
+        0.63,
+        0.76
+      ]
+    },
+    "has_citation": {
+      "value": 0.84,
+      "ci95": [
+        0.785,
+        0.89
+      ]
+    },
+    "cites_right_paragraph": {
+      "value": 0.775,
+      "ci95": [
+        0.715,
+        0.835
+      ]
+    }
+  },
+  "not_covered": {
+    "declined": {
+      "value": 0.865,
+      "ci95": [
+        0.815,
+        0.91
+      ]
+    }
+  },
+  "examples": [
+    {
+      "question": "What alumni wrote \"The Closing of the American Mind\"?",
+      "expected": "Allan Bloom",
+      "answer": "In literature, author of the New York Times bestseller Before I Fall Lauren Oliver, Pulitzer Prize winning novelist Philip Roth, Canadian-born Pulitzer Prize and Nobel Prize for Literature winning writer Saul Bellow, political philosopher, literary critic and author of the New York Times bestseller \"The Closing of the American Mind\" Allan Bloom, ''The Good War\" author Studs Terkel, American writer, essayist, filmmaker, teacher, and political activist Susan Sontag, analytic philosopher and Stanford University Professor of Comparative Literature Richard Rorty, and American writer and satirist Kurt Vonnegut are notable alumni. [1]"
+    },
+    {
+      "question": "Which show was voted most violent of the BBC shows in a 1972 survey?",
+      "expected": "Doctor Who",
+      "answer": "A BBC audience research survey conducted in 1972 found that, by their own definition of violence (\"any act[s] which may cause physical and/or psychological injury, hurt or death to persons, animals or property, whether intentional or accidental\") Doctor Who was the most violent of the drama programmes the corporation produced at the time. [1]"
+    },
+    {
+      "question": "Who did Josel of Rosheim blame for the condition of Jews in Saxony?",
+      "expected": "Martin Luther",
+      "answer": "Josel of Rosheim, the Jewish spokesman who tried to help the Jews of Saxony in 1537, later blamed their plight on \"that priest whose name was Martin Luther—may his body and soul be bound up in hell!—who wrote and issued many heretical books in which he said that whoever would help the Jews was doomed to perdition.\" Josel asked the city of Strasbourg to forbid the sale of Luther's anti-Jewish works: they refused initially, but did so when a Lutheran pastor in Hochfelden used a sermon to urge his parishioners to murder Jews. [1]"
+    },
+    {
+      "question": "What were Mohammedanism and the Turk?",
+      "expected": "Islam",
+      "answer": "He went on to produce several critical pamphlets on Islam, which he called \"Mohammedanism\" or \"the Turk\". [1]"
+    },
+    {
+      "question": "Are there any regions where the Treaty of European Union excludes from jurisdiction?",
+      "expected": "the Faroe Islands",
+      "answer": "The TEU specifically excludes certain regions, for example the Faroe Islands, from the jurisdiction of European Union law. [1]"
+    },
+    {
+      "question": "What is the metric they use to determine how busy airports are?",
+      "expected": "passenger volume",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "what was Fresno's population in 2010?",
+      "expected": "494,665",
+      "answer": "The 2010 United States Census reported that Fresno had a population of 494,665. [1]"
+    },
+    {
+      "question": "When did Menich serve as President?",
+      "expected": "1695–1696",
+      "answer": "The first Warsaw President was Jan Andrzej Menich (1695–1696). [1]"
+    },
+    {
+      "question": "On what date was the record low temperature in Fresno?",
+      "expected": "January 6, 1913",
+      "answer": "The official record high temperature for Fresno is 115 °F (46.1 °C), set on July 8, 1905, while the official record low is 17 °F (−8 °C), set on January 6, 1913. [1]"
+    },
+    {
+      "question": "Which Doctor returned for the \"Children in Need\" show?",
+      "expected": "Peter Davison",
+      "answer": "In 2007, Peter Davison returned in the Children in Need short \"Time Crash\" alongside David Tennant, and most recently in 2013's 50th anniversary special episode, \"The Day of the Doctor\", David Tennant's Tenth Doctor appeared alongside Matt Smith as the Eleventh Doctor and John Hurt as the War Doctor, as well as brief footage from all of the previous actors. [1]"
+    },
+    {
+      "question": "What previous Super Bowl halftime show did Bruno Mars headline?",
+      "expected": "Super Bowl XLVIII",
+      "answer": "The Super Bowl 50 halftime show was headlined by the British rock group Coldplay with special guest performers Beyoncé and Bruno Mars, who headlined the Super Bowl XLVII and Super Bowl XLVIII halftime shows, respectively. [1]"
+    },
+    {
+      "question": "Who commissioned the Gateshead Milennium Bridge?",
+      "expected": "Gateshead Council",
+      "answer": "Large-scale regeneration has replaced former shipping premises with imposing new office developments; an innovative tilting bridge, the Gateshead Millennium Bridge was commissioned by Gateshead Council and has integrated the older Newcastle Quayside more closely with major cultural developments in Gateshead, including the BALTIC Centre for Contemporary Art, the venue for the Turner Prize 2011 and the Norman Foster-designed The Sage Gateshead music centre. [1]"
+    },
+    {
+      "question": "What kind of territories are being destroyed by ecocide in the Amazon?",
+      "expected": "indigenous territories",
+      "answer": "As indigenous territories continue to be destroyed by deforestation and ecocide, such as in the Peruvian Amazon indigenous peoples' rainforest communities continue to disappear, while others, like the Urarina continue to struggle to fight for their cultural survival and the fate of their forested territories. [1]"
+    },
+    {
+      "question": "Who was the Most Valuable Player of Super Bowl XLI?",
+      "expected": "Peyton Manning",
+      "answer": "In honor of the 50th Super Bowl, the pregame ceremony featured the on-field introduction of 39 of the 43 previous Super Bowl Most Valuable Players. [1]"
+    },
+    {
+      "question": "Which team did not get a chance to defend their Super Bowl XLIX win in Super Bowl 50?",
+      "expected": "New England Patriots",
+      "answer": "The Broncos finished the regular season with a 12–4 record, and denied the New England Patriots a chance to defend their title from Super Bowl XLIX by defeating them 20–18 in the AFC Championship Game. [1]"
+    },
+    {
+      "question": "What are the three most abundent elements of the universe by mass?",
+      "expected": "By mass, oxygen is the third-most abundant element in the universe, after hydrogen and helium",
+      "answer": "By mass, oxygen is the third-most abundant element in the universe, after hydrogen and helium. [2]"
+    },
+    {
+      "question": "How many people were in British North American Colonies?",
+      "expected": "2 million",
+      "answer": "ared with 2 million in the British North American colonies. [1]"
+    },
+    {
+      "question": "What purpose would Luther have in not wanting to ban the Qur'an?",
+      "expected": "exposed to scrutiny.",
+      "answer": "Though Luther saw the Muslim faith as a tool of the devil, he was indifferent to its practice: \"Let the Turk believe and live as he will, just as one lets the papacy and other false Christians live.\" He opposed banning the publication of the Qur'an, wanting it exposed to scrutiny. [1]"
+    },
+    {
+      "question": "What development did Luther's hymns translations influence?",
+      "expected": "singing in churches",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Who was the president of UPT in 1951?",
+      "expected": "Leonard Goldenson",
+      "answer": "Leonard Goldenson, the president of UPT (which sought to diversify itself at the time), approached Noble in 1951 on a proposal for UPT to purchase ABC. [1]"
+    },
+    {
+      "question": "What is the name for a teacher of just one person?",
+      "expected": "tutor",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What is one result of civil rebellion?",
+      "expected": "destructive",
+      "answer": "n those justifying disobedience, and if one cannot justify civil rebellion, then one cannot justify a civil disobedients' use of force and violence and refusal to submit to arrest. [2]"
+    },
+    {
+      "question": "Where did Turabi place students sympathetic to his views?",
+      "expected": "university and military academy",
+      "answer": "He also recruited and built a cadre of influential loyalists by placing sympathetic students in the university and military academy while serving as minister of education. [1]"
+    },
+    {
+      "question": "How many Pro Bowlers were on the Panthers offense?",
+      "expected": "six",
+      "answer": "The Panthers offense, which led the NFL in scoring (500 points), was loaded with talent, boasting six Pro Bowl selections. [2]"
+    },
+    {
+      "question": "What did John Dalton think that all elements were in number present in compounds?",
+      "expected": "monatomic",
+      "answer": "John Dalton's original atomic hypothesis assumed that all elements were monatomic and that the atoms in compounds would normally have the simplest atomic ratios with respect to one another. [1]"
+    },
+    {
+      "question": "What government department did Buyantu shut down?",
+      "expected": "the Department of State Affairs",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How many television and radio channels could the new digital service carry?",
+      "expected": "hundreds",
+      "answer": "This was subsequently followed by more Astra satellites as well as Eutelsat's Eurobird 1 (now Eutelsat 33C) at 28.5°E), enabled the company to launch a new all-digital service, Sky, with the potential to carry hundreds of television and radio channels. [1]"
+    },
+    {
+      "question": "Where did ITV Tyne Tees move in 2005?",
+      "expected": "a new facility",
+      "answer": "ITV Tyne Tees was based at City Road for over 40 years after its launch in January 1959. [1]"
+    },
+    {
+      "question": "What will the number \"50\" be plated with? ",
+      "expected": "18-karat gold-plated",
+      "answer": "In addition to the Vince Lombardi Trophy that all Super Bowl champions receive, the winner of Super Bowl 50 will also receive a large, 18-karat gold-plated \"50\". [1]"
+    },
+    {
+      "question": "What did the radical reformers cause in the new order?",
+      "expected": "unrest and violence.",
+      "answer": "After banishing the Zwickau prophets, he now faced a battle against not only the established Church but also the radical reformers who threatened the new order by fomenting social unrest and violence. [1]"
+    },
+    {
+      "question": "What is one criminal behavior that is hard to stop by authorities?",
+      "expected": "pure speech",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What type of process was involved the the depletion of the Sun's oxygen 16?",
+      "expected": "unknown",
+      "answer": "The measurement implies that an unknown process depleted oxygen-16 from the Sun's disk of protoplanetary material prior to the coalescence of dust grains that formed the Earth. [1]"
+    },
+    {
+      "question": "How are packets normally forwarded",
+      "expected": "asynchronously using first-in, first-out buffering, but may be forwarded according to some scheduling discipline for fair queuing",
+      "answer": "Packets are normally forwarded by intermediate network nodes asynchronously using first-in, first-out buffering, but may be forwarded according to some scheduling discipline for fair queuing, traffic shaping, or for differentiated or guaranteed quality of service, such as weighted fair queuing or leaky bucket. [1]"
+    },
+    {
+      "question": "What series was created by former Doctor Who producer Russell T. Davies?",
+      "expected": "Queer as Folk",
+      "answer": "In the Channel 4 series Queer as Folk (created by later Doctor Who executive producer Russell T. [3]"
+    },
+    {
+      "question": "Which country's invasion show the insecurity of the Middle East?",
+      "expected": "USSR's invasion",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How many Saturn V rockets were produced by NASA during the Apollo project?",
+      "expected": "15",
+      "answer": "This included all research and development costs; the procurement of 15 Saturn V rockets, 16 Command/Service Modules, 12 Lunar Modules, plus program support and management costs; construction expenses for facilities and their upgrading, and costs for flight operations. [2]"
+    },
+    {
+      "question": "Who followed Matt Smith in the role of Doctor Who?",
+      "expected": "Peter Capaldi",
+      "answer": "In 2010, a further such appearance featured Matt Smith as the Eleventh Doctor alongside former companion actress Katy Manning reprising her role as Jo Grant. [4]"
+    },
+    {
+      "question": "How much did it cost to build Levi's Stadium?",
+      "expected": "$1.2 billion",
+      "answer": "On May 21, 2013, NFL owners at their spring meetings in Boston voted and awarded the game to Levi's Stadium. [1]"
+    },
+    {
+      "question": "Where is this housing style being developed recently?",
+      "expected": "the Ouseburn valley",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What earlier market did the Grainger Market replace?",
+      "expected": "the Butcher Market",
+      "answer": "The Grainger Market replaced an earlier market originally built in 1808 called the Butcher Market. [1]"
+    },
+    {
+      "question": "What consequence of establishing the Scottish Parliament applies to Scottish MPs sitting in the UK House of Commons?",
+      "expected": "able to vote on domestic legislation that applies only to England, Wales and Northern Ireland",
+      "answer": "A procedural consequence of the establishment of the Scottish Parliament is that Scottish MPs sitting in the UK House of Commons are able to vote on domestic legislation that applies only to England, Wales and Northern Ireland – whilst English, Scottish, Welsh and Northern Irish Westminster MPs are unable to vote on the domestic legislation of the Scottish Parliament. [1]"
+    },
+    {
+      "question": "Whose pass to Jerricho Cotchery was ruled incomplete?",
+      "expected": "Cam Newton",
+      "answer": "After each team punted, Panthers quarterback Cam Newton appeared to complete a 24-yard pass Jerricho Cotchery, but the call was ruled an incompletion and upheld after a replay challenge. [1]"
+    },
+    {
+      "question": "What town in upstate New York was settled by Huguenots?",
+      "expected": "New Paltz",
+      "answer": "Huguenot immigrants did not disperse or settle in different parts of the country, but rather, formed three societies or congregations; one in the city of New York, another 21 miles north of New York in a town which they named New Rochelle, and a third further upstate in New Paltz. [1]"
+    },
+    {
+      "question": "What's the party's take on Muslim history?",
+      "expected": "a different view",
+      "answer": "In its focus on the Caliphate, the party takes a different view of Muslim history than some other Islamists such as Muhammad Qutb. [1]"
+    },
+    {
+      "question": "What helped the Lama determine to be reborn?",
+      "expected": "through phowa and siddhi",
+      "answer": "A Lama who has through phowa and siddhi consciously determined to be reborn, often many times, in order to continue their Bodhisattva vow is called a Tulku. [1]"
+    },
+    {
+      "question": "What was the name given to a section of Kearney Boulevard in efforts to change the areas image?",
+      "expected": "Brookhaven",
+      "answer": "Another section, Brookhaven, on the southern edge of the West Side south of Jensen and west of Elm, was given the name by the Fresno City Council in an effort to revitalize the neighborhood's image. [1]"
+    },
+    {
+      "question": "Which linebacker led the Broncos in tackles?",
+      "expected": "Brandon Marshall",
+      "answer": "Linebacker Brandon Marshall led the team in total tackles with 109, while Danny Trevathan ranked second with 102. [1]"
+    },
+    {
+      "question": "What kinds of growth did Kublai encourage?",
+      "expected": "commercial, scientific, and cultural",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What is the modern term for the Mongolian policies supporting trade and communication?",
+      "expected": "the Pax Mongolica (Mongol Peace)",
+      "answer": "Modern scholars refer to the alleged policy of encouraging trade and communication as the Pax Mongolica (Mongol Peace). [1]"
+    },
+    {
+      "question": "When did the different colonies come together and form Kenya?",
+      "expected": "12 December 1963",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How much British military was in North America at start of War?",
+      "expected": "few British troops",
+      "answer": "At the start of the war, the French North American colonies had a population of roughly 60,000 European settlers, compared with 2 million in the British North American colonies. [2]"
+    },
+    {
+      "question": "What concept is frequently used to define complexity classes?",
+      "expected": "reduction",
+      "answer": "Many types of Turing machines are used to define complexity classes, such as deterministic Turing machines, probabilistic Turing machines, non-deterministic Turing machines, quantum Turing machines, symmetric Turing machines and alternating Turing machines. [3]"
+    },
+    {
+      "question": "How is Newport's airport connected to the city?",
+      "expected": "Metro Light Rail system",
+      "answer": "Newcastle International Airport is located approximately 6 miles (9.7 km) from the city centre on the northern outskirts of the city near Ponteland and is the larger of the two main airports serving the North East. [1]"
+    },
+    {
+      "question": "What year did the flood that impacted the Meuse take place?",
+      "expected": "1421",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What are two basic primary resources used to guage complexity?",
+      "expected": "time and storage",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Who was the Super Bowl 50 MVP?",
+      "expected": "Von Miller",
+      "answer": "Denver linebacker Von Miller was named Super Bowl MVP, recording five solo tackles, 2½ sacks, and two forced fumbles. [2]"
+    },
+    {
+      "question": "What spacecraft was tested in two vacuum chambers to simulate atmospheric pressure?",
+      "expected": "Apollo spacecraft",
+      "answer": "The Apollo spacecraft could be tested in two vacuum chambers capable of simulating atmospheric pressure at altitudes up to 250,000 feet (76 km), which is nearly a vacuum. [1]"
+    },
+    {
+      "question": "What is the estimate for the amount of tree species in the amazon tropical rain forest?",
+      "expected": "16,000 species",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How many men would the LM take to the lunar surface and return to the CSM?",
+      "expected": "two",
+      "answer": "The final choice of lunar orbit rendezvous changed the CSM's role to the translunar ferry used to transport the crew, along with a new spacecraft, the Lunar Excursion Module (LEM, later shortened to Lunar Module, LM) which would take two men to the lunar surface and return them to the CSM. [1]"
+    },
+    {
+      "question": "How many sororities are apart of the university?",
+      "expected": "seven",
+      "answer": "There are fifteen fraternities and seven sororities at the University of Chicago, as well as one co-ed community service fraternity, Alpha Phi Omega. [1]"
+    },
+    {
+      "question": "How were leaders back in Europe feeling about news from Celeron expedition?",
+      "expected": "proposing that action be taken",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Where was the Rhine regulated with an upper canal?",
+      "expected": "Diepoldsau",
+      "answer": "A regulation of the Rhine was called for, with an upper canal near Diepoldsau and a lower canal at Fußach, in order to counteract the constant flooding and strong sedimentation in the western Rhine Delta. [1]"
+    },
+    {
+      "question": "How many academic majors does the university grant in total?",
+      "expected": "50",
+      "answer": "The College of the University of Chicago grants Bachelor of Arts and Bachelor of Science degrees in 50 academic majors and 28 minors. [1]"
+    },
+    {
+      "question": "What has a Lama determined to do?",
+      "expected": "be reborn",
+      "answer": "A Lama who has through phowa and siddhi consciously determined to be reborn, often many times, in order to continue their Bodhisattva vow is called a Tulku. [1]"
+    },
+    {
+      "question": "On whose comments is the posting on the door based?",
+      "expected": "Philipp Melanchthon",
+      "answer": "According to scholars Walter Krämer, Götz Trenkler, Gerhard Ritter, and Gerhard Prause, the story of the posting on the door, even though it has settled as one of the pillars of history, has little foundation in truth. [1]"
+    },
+    {
+      "question": "What is the region called that is the largest conurbation of the Rhine?",
+      "expected": "Rhine-Ruhr",
+      "answer": "Here the Rhine flows through the largest conurbation in Germany, the Rhine-Ruhr region. [1]"
+    },
+    {
+      "question": "Along with fuel sources, what concern has contributed to the development of the Advanced Steam movement?",
+      "expected": "pollution",
+      "answer": "Recent concerns about fuel sources and pollution have incited a renewed interest in steam both as a component of cogeneration processes and as a prime mover. [1]"
+    },
+    {
+      "question": "When were the Financial Interest and Syndication Rules repealed?",
+      "expected": "1993",
+      "answer": "In 1993, the FCC repealed the Financial Interest and Syndication Rules, once again allowing networks to hold interests in television production studios. [1]"
+    },
+    {
+      "question": "Breaking down barriers to trade and enhancing the free movement of goods is meant to reduce what?",
+      "expected": "consumer prices",
+      "answer": "Like in other regional organisations such as the North American Free Trade Association, or the World Trade Organisation, breaking down barriers to trade, and enhancing free movement of goods, services, labour and capital, is meant to reduce consumer prices. [1]"
+    },
+    {
+      "question": "What famous author used similarity and likeness of Percy Shelly in his writing?",
+      "expected": "Henry David Thoreau",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "When did Henry issue the Edict of Nantes?",
+      "expected": "1598",
+      "answer": "The warfare was definitively quelled in 1598, when Henry of Navarre, having succeeded to the French throne as Henry IV, and having recanted Protestantism in favour of Roman Catholicism, issued the Edict of Nantes. [1]"
+    },
+    {
+      "question": "Other than L.A. which other county do many people commute to?",
+      "expected": "Orange",
+      "answer": "While many commute to L.A. and Orange Counties, there are some differences in development, as most of San Bernardino and Riverside Counties (the non-desert portions) were developed in the 1980s and 1990s. [1]"
+    },
+    {
+      "question": "How many first downs did the Broncos have in Super Bowl 50?",
+      "expected": "11",
+      "answer": "Their 194 yards and 11 first downs were both the lowest totals ever by a Super Bowl winning team. [1]"
+    },
+    {
+      "question": "An adobe that provides less utility to one person than another is an example of reduced what?",
+      "expected": "distributive efficiency",
+      "answer": "A house that provides less utility to a millionaire as a summer home than it would to a homeless family of five, is an example of reduced \"distributive efficiency\" within society, that decreases marginal utility of wealth and thus the sum total of personal utility. [1]"
+    },
+    {
+      "question": "What gearing was used on steam turbine marine engines in the 20th century?",
+      "expected": "reduction",
+      "answer": "In marine service, (pioneered on the Turbinia), steam turbines with reduction gearing (although the Turbinia has direct turbines to propellers with no reduction gearbox) dominated large ship propulsion throughout the late 20th century, being more efficient (and requiring far less maintenance) than reciprocating steam engines. [1]"
+    },
+    {
+      "question": "Who stated he wanted Israel to vanish?",
+      "expected": "President Mahmoud Ahmadinejad",
+      "answer": "During the 2006 Israel-Lebanon conflict, the Iranian government enjoyed something of a resurgence in popularity amongst the predominantly Sunni \"Arab street,\" due to its support for Hezbollah and to President Mahmoud Ahmadinejad's vehement opposition to the United States and his call that Israel shall vanish. [1]"
+    },
+    {
+      "question": "Other scholars contend that Luther's words lent what element to Christian suspicion of Jews?",
+      "expected": "violence",
+      "answer": "Other scholars argue that, even if his views were merely anti-Judaic—that is, opposed to Judaism and its adherence rather than the Jews as an ethnic group—their violence lent a new element to the standard Christian suspicion of Judaism. [1]"
+    },
+    {
+      "question": "What do FtsZ1 and FtsZ2 plus ARC6 form?",
+      "expected": "a structure called a Z-ring",
+      "answer": "The division process starts when the proteins FtsZ1 and FtsZ2 assemble into filaments, and with the help of a protein ARC6, form a structure called a Z-ring within the chloroplast's stroma. [1]"
+    },
+    {
+      "question": "Who suggested that imperialism was the \"highest\" form of capitalism?",
+      "expected": "Lenin",
+      "answer": "The Russian leader Lenin suggested that \"imperialism was the highest form of capitalism, claiming that imperialism developed after colonialism, and was distinguished from colonialism by monopoly capitalism\". [1]"
+    },
+    {
+      "question": "What area differs from other areas in the United Kingdom regarding education?",
+      "expected": "Wales",
+      "answer": "Education in Wales differs in certain respects from education elsewhere in the United Kingdom. [1]"
+    },
+    {
+      "question": "Which company provided streetcar connections between downtown and the hospital?",
+      "expected": "Fresno Traction Company",
+      "answer": "This rapid development was no doubt hastened by the Fresno Traction Company right-of-way along Huntington Boulevard, which provided streetcar connections between downtown and the County Hospital. [1]"
+    },
+    {
+      "question": "What is important for a teacher to enjoy?",
+      "expected": "teaching",
+      "answer": "A teacher must enjoy teaching. [1]"
+    },
+    {
+      "question": "What Senate committee did Singer speak to in July 2000?",
+      "expected": "United States Senate Committee on Commerce, Science and Transportation",
+      "answer": "Even at the draft stage, this finding was disputed by contrarians: in May 2000 Fred Singer's Science and Environmental Policy Project held a press event on Capitol Hill, Washington, D.C., featuring comments on the graph Wibjörn Karlén and Singer argued against the graph at a United States Senate Committee on Commerce, Science and Transportation hearing on 18 July 2000. [1]"
+    },
+    {
+      "question": "What former MVP was shown in the locker room?",
+      "expected": "Peyton Manning",
+      "answer": "Bart Starr (MVP of Super Bowls I and II) and Chuck Howley (MVP of Super Bowl V) appeared via video, while Peyton Manning (MVP of Super Bowl XLI and current Broncos quarterback) was shown in the locker room preparing for the game. [1]"
+    },
+    {
+      "question": "What was NewcastleGateshead voted in 2006?",
+      "expected": "arts capital of the UK",
+      "answer": "NewcastleGateshead was voted in 2006 as the arts capital of the UK in a survey conducted by the Artsworld TV channel. [1]"
+    },
+    {
+      "question": "What had Luther's community done to Jews years earlier?",
+      "expected": "expelled Jews",
+      "answer": "Luther rarely encountered Jews during his life, but his attitudes reflected a theological and cultural tradition which saw Jews as a rejected people guilty of the murder of Christ, and he lived within a local community that had expelled Jews some ninety years earlier. [1]"
+    },
+    {
+      "question": "What is the name of the movement that seeks renewed use of steam power in the modern era?",
+      "expected": "Advanced Steam",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Informal imperialism is still dominant; however, less what?",
+      "expected": "direct",
+      "answer": "\"Informal imperialism\" is less direct; however, it is still a powerful form of dominance. [2]"
+    },
+    {
+      "question": "What is the most successful team sport in Kenya?",
+      "expected": "Cricket",
+      "answer": "Cricket is another popular and the most successful team sport. [1]"
+    },
+    {
+      "question": "Who created the code that governed military and civilian conduct in the Mongol Empire?",
+      "expected": "Genghis Khan",
+      "answer": "The Mongol Empire was governed by a civilian and military code, called the Yassa, created by Genghis Khan. [1]"
+    },
+    {
+      "question": "What did frozen subsoil and expanded alpine glaciers begin to do?",
+      "expected": "thaw",
+      "answer": "As northwest Europe slowly began to warm up from 22,000 years ago onward, frozen subsoil and expanded alpine glaciers began to thaw and fall-winter snow covers melted in spring. [1]"
+    },
+    {
+      "question": "Students show more interest in classes taught by what type of teachers?",
+      "expected": "friendly and supportive",
+      "answer": "Students are likely to build stronger relations with teachers who are friendly and supportive and will show more interest in courses taught by these teachers. [1]"
+    },
+    {
+      "question": "How is oxygen ranked as abundant in the universe?",
+      "expected": "third",
+      "answer": "Oxygen is the third most abundant chemical element in the universe, after hydrogen and helium. [1]"
+    },
+    {
+      "question": "Who was the opposing party in the Runyon case?",
+      "expected": "McCrary",
+      "answer": "Some of the most relevant Supreme Court case law on this is as follows: Runyon v. [1]"
+    },
+    {
+      "question": "When was the ability to use radioactive isotopes to date rock formations developed?",
+      "expected": "At the beginning of the 20th century",
+      "answer": "At the beginning of the 20th century, important advancement in geological science was facilitated by the ability to obtain accurate absolute dates to geologic events using radioactive isotopes and other methods. [1]"
+    },
+    {
+      "question": "From what landmark within Fresno does the Tower Theatre get its name?",
+      "expected": "water tower",
+      "answer": "(The name of the theater refers to a well-known landmark water tower, which is actually in another nearby area). [1]"
+    },
+    {
+      "question": "What is the largest denomination within the wider Methodist movement?",
+      "expected": "United Methodist Church",
+      "answer": "The United Methodist Church is the largest denomination within the wider Methodist movement, which has approximately 80 million adherents across the world. [1]"
+    },
+    {
+      "question": "Which noble helped establish the Huguenot settlement in Saarland?",
+      "expected": "Prince Louis de Condé",
+      "answer": "Prince Louis de Condé, along with his sons Daniel and Osias,[citation needed] arranged with Count Ludwig von Nassau-Saarbrücken to establish a Huguenot community in present-day Saarland in 1604. [1]"
+    },
+    {
+      "question": "How old most a person be to apply to be an MSP?",
+      "expected": "over the age of 18",
+      "answer": "As in the House of Commons, a number of qualifications apply to being an MSP. [1]"
+    },
+    {
+      "question": "What was huihui?",
+      "expected": "Muslim medicine",
+      "answer": "Western medicine was also practiced in China by the Nestorian Christians of the Yuan court, where it was sometimes labeled as huihui or Muslim medicine. [1]"
+    },
+    {
+      "question": "Who took control of Qara Khitai after fleeing Temüjin's Mongol Empire?",
+      "expected": "Kuchlug",
+      "answer": "In 1201, a khuruldai elected Jamukha as Gür Khan, \"universal ruler\", a title used by the rulers of the Qara Khitai. [3]"
+    },
+    {
+      "question": "Which group did not agree to sign these agreements?",
+      "expected": "The Swiss cities",
+      "answer": "The Swiss cities, however, did not sign these agreements. [1]"
+    },
+    {
+      "question": "Where was the FIS formed?",
+      "expected": "Algeria",
+      "answer": "An Islamist movement influenced by Salafism and the jihad in Afghanistan, as well as the Muslim Brotherhood, was the FIS or Front Islamique de Salut (the Islamic Salvation Front) in Algeria. [1]"
+    },
+    {
+      "question": "What were the annual carriage fees for the channels?",
+      "expected": "£30m",
+      "answer": "The agreements include fixed annual carriage fees of £30m for the channels with both channel suppliers able to secure additional capped payments if their channels meet certain performance-related targets. [1]"
+    },
+    {
+      "question": "In what country does some clergy in the UMC occasionally practice exorcism?",
+      "expected": "Africa",
+      "answer": "Some clergy offer healing services, while exorcism is an occasional practice by some clergy in The United Methodist Church in Africa. [1]"
+    },
+    {
+      "question": "Which areas of Northern Europe practiced those religions?",
+      "expected": "Germany and Scandinavia",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Besides fats, fatty acids, and amino acids,what other organic compounds contain oxygen?",
+      "expected": "proteins",
+      "answer": "All fats, fatty acids, amino acids, and proteins contain oxygen (due to the presence of carbonyl groups in these acids and their ester residues). [1]"
+    },
+    {
+      "question": "Where is a palm house with subtropic plants from all over the world on display?",
+      "expected": "New Orangery",
+      "answer": "They have extensive botanical collection of rare domestic and foreign plants, while a palm house in the New Orangery displays plants of subtropics from all over the world. [1]"
+    },
+    {
+      "question": "In what month and year was the AS-258 scheduled to launch?",
+      "expected": "August 1967",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "At what age do immune responses typically begin to decline?",
+      "expected": "around 50 years of age",
+      "answer": "The ability of the immune system to respond to pathogens is diminished in both the young and the elderly, with immune responses beginning to decline at around 50 years of age due to immunosenescence. [1]"
+    },
+    {
+      "question": "The region spans starting at islands found in which body of water?",
+      "expected": "Pacific Ocean",
+      "answer": "The region spans from Pacific Ocean islands, shorelines, beaches, and coastal plains, through the Transverse and Peninsular Ranges with their peaks, into the large and small interior valleys, to the vast deserts of California. [1]"
+    },
+    {
+      "question": "What acquired condition results in immunodeficiency in humans?",
+      "expected": "HIV/AIDS",
+      "answer": "In humans, immunodeficiency can either be the result of a genetic disease such as severe combined immunodeficiency, acquired conditions such as HIV/AIDS, or the use of immunosuppressive medication. [1]"
+    },
+    {
+      "question": "Why would Mongols have too little experience to govern cities they conquered?",
+      "expected": "they were nomads",
+      "answer": "Genghis Khan realised that he needed people who could govern cities and states conquered by him. [1]"
+    },
+    {
+      "question": "At what university's facility did the Panthers practice?",
+      "expected": "San Jose State",
+      "answer": "The Panthers used the San Jose State practice facility and stayed at the San Jose Marriott. [1]"
+    },
+    {
+      "question": "What  does ozone's characteristic to cause damage effect?",
+      "expected": "lung tissue",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What else did Pamela Jelimo win after the Olympics?",
+      "expected": "IAAF Golden League jackpot",
+      "answer": "New athletes gained attention, such as Pamela Jelimo, the women's 800m gold medalist who went ahead to win the IAAF Golden League jackpot, and Samuel Wanjiru who won the men's marathon. [1]"
+    },
+    {
+      "question": "The region spans which mountains other than the Transverse ranges?",
+      "expected": "Peninsular",
+      "answer": "The region spans from Pacific Ocean islands, shorelines, beaches, and coastal plains, through the Transverse and Peninsular Ranges with their peaks, into the large and small interior valleys, to the vast deserts of California. [1]"
+    },
+    {
+      "question": "What do the Treaties generally limit?",
+      "expected": "free trade",
+      "answer": "The Treaties limit free trade, to prioritise other values such as public health, consumer protection, labour rights, fair competition, and environmental improvement. [1]"
+    },
+    {
+      "question": "Who departed as president of Capital Cities/ABC in 1994?",
+      "expected": "Daniel Burke",
+      "answer": "Daniel Burke departed from Capital Cities/ABC in February 1994, with Thomas Murphy taking over as president before ceding control to Robert Iger. [1]"
+    },
+    {
+      "question": "Constitutional impasse is different from civil disobedience because does not include what type of person?",
+      "expected": "citizen's",
+      "answer": "Civil disobedience is usually defined as pertaining to a citizen's relation to the state and its laws, as distinguished from a constitutional impasse in which two public agencies, especially two equally sovereign branches of government, conflict. [1]"
+    },
+    {
+      "question": "By 1544 what did Luther have to deal with in his health?",
+      "expected": "angina",
+      "answer": "In December 1544, he began to feel the effects of angina. [1]"
+    },
+    {
+      "question": "How many square miles large was the region impacted by the 2010 drought?",
+      "expected": "1,160,000",
+      "answer": "The affected region was approximate 1,160,000 square miles (3,000,000 km2) of rainforest, compared to 734,000 square miles (1,900,000 km2) in 2005. [1]"
+    },
+    {
+      "question": "Who responded to Lindzen's criticisms?",
+      "expected": "John Houghton",
+      "answer": "John Houghton, who was a co-chair of TAR WGI, has responded to Lindzen's criticisms of the SPM. [1]"
+    },
+    {
+      "question": "Where does The Council meet?",
+      "expected": "various locations throughout the world",
+      "answer": "Committees can also meet at other locations throughout Scotland. [4]"
+    },
+    {
+      "question": "When was the salary range listed valid for (month and year)?",
+      "expected": "September 2007",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Who was the Associate Administrator that Houbolt spoke with?",
+      "expected": "Robert Seamans",
+      "answer": "Bypassing the NASA hierarchy, he sent a series of memos and reports on the issue to Associate Administrator Robert Seamans; while acknowledging that he spoke \"somewhat as a voice in the wilderness,\" Houbolt pleaded that LOR should not be discounted in studies of the question. [1]"
+    },
+    {
+      "question": "What is the process by which the immune system identifies tumors called?",
+      "expected": "immune surveillance",
+      "answer": "Another important role of the immune system is to identify and eliminate tumors. [1]"
+    },
+    {
+      "question": "How many Frenchman won Battle of Carillon?",
+      "expected": "3,600",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What is an examine of work that a centrifugal governor-equipped steam engine wasn't suitable for?",
+      "expected": "cotton spinning",
+      "answer": "The centrifugal governor was adopted by James Watt for use on a steam engine in 1788 after Watt’s partner Boulton saw one at a flour mill Boulton & Watt were building. [1]"
+    },
+    {
+      "question": "What is the title for a seminary graduate who serves a two-three-year term in full-time appointment after being commissioned?",
+      "expected": "The provisional elder/deacon",
+      "answer": "The provisional elder/deacon is a seminary graduate who serves a two-three-year term in a full-time appointment after being commissioned. [1]"
+    },
+    {
+      "question": "What is one common example of a critical complexity measure?",
+      "expected": "time",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What are the points of algebro-geometric objects?",
+      "expected": "Prime ideals",
+      "answer": "Prime ideals are the points of algebro-geometric objects, via the notion of the spectrum of a ring. [1]"
+    },
+    {
+      "question": "What is one avenue being compensated for by having committees serve such a large role?",
+      "expected": "no revising chamber",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How long as the U.S. government been actively engaged in efforts to counter Islamism?",
+      "expected": "since 2001",
+      "answer": "The U.S. government has engaged in efforts to counter Islamism, or violent Islamism, since 2001. [1]"
+    },
+    {
+      "question": "Who was the #2 pick in the 2011 NFL Draft?",
+      "expected": "Von Miller",
+      "answer": "Manning was the #1 selection of the 1998 NFL draft, while Newton was picked first in 2011. [1]"
+    },
+    {
+      "question": "What dynasty shared artistic inspiration with the Yuan?",
+      "expected": "Song",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Where was Shirley planning an expedition?",
+      "expected": "through the wilderness of the Maine district and down the Chaudière River to attack the city of Quebec",
+      "answer": "Following the death of Braddock, William Shirley assumed command of British forces in North America. [1]"
+    },
+    {
+      "question": "Which countries were the European Coal and Steel Community agreement between?",
+      "expected": "France, Italy, Belgium, the Netherlands, Luxembourg and Germany",
+      "answer": "EU Competition law has its origins in the European Coal and Steel Community (ECSC) agreement between France, Italy, Belgium, the Netherlands, Luxembourg and Germany in 1951 following the second World War. [1]"
+    },
+    {
+      "question": "What is incorrectly thought about the outer chloroplast membrane?",
+      "expected": "the product of the host's cell membrane infolding to form a vesicle to surround the ancestral cyanobacterium",
+      "answer": "This is often interpreted as meaning the outer chloroplast membrane is the product of the host's cell membrane infolding to form a vesicle to surround the ancestral cyanobacterium—which is not true—both chloroplast membranes are homologous to the cyanobacterium's original double membranes. [1]"
+    },
+    {
+      "question": "What is the estimate of how many physicians give out drugs on their own?",
+      "expected": "7 to 10 percent",
+      "answer": "7 to 10 percent of American physicians practices reportedly dispense drugs on their own. [1]"
+    },
+    {
+      "question": "How did Natives in Logstown take Celeron's information?",
+      "expected": "informed Céloron that they owned the Ohio Country and that they would trade with the British regardless of the French",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What has recent testing of Kuznets theory with superior data show it to be?",
+      "expected": "very weak",
+      "answer": "However, more recent testing of this theory with superior panel data has shown it to be very weak. [1]"
+    },
+    {
+      "question": "How wide is the Upper Rhine Plain? ",
+      "expected": "40 km wide",
+      "answer": "The river now flows North as Upper Rhine through the Upper Rhine Plain, which is about 300 km long and up to 40 km wide. [1]"
+    },
+    {
+      "question": "Which bound of time is more difficult to establish?",
+      "expected": "lower bounds",
+      "answer": "To show a lower bound of T(n) for a problem requires showing that no algorithm can have time complexity lower than T(n). [1]"
+    },
+    {
+      "question": "Who lost 3 yards on a tackle by Shaq Thompson?",
+      "expected": "Ronnie Hillman",
+      "answer": "First, linebacker Shaq Thompson tackled Ronnie Hillman for a 3-yard loss. [1]"
+    },
+    {
+      "question": "Would opportunities be the same in each subject, or would they vary?",
+      "expected": "vary",
+      "answer": "Excellent job opportunities are expected as retirements, especially among secondary school teachers, outweigh slowing enrollment growth; opportunities will vary by geographic area and subject taught.[citation needed] [1]"
+    },
+    {
+      "question": "Who makes formal appointment or dismissal decisions?",
+      "expected": "the Sovereign",
+      "answer": "Whilst the First Minister chooses the ministers – and may decide to remove them at any time – the formal appointment or dismissal is made by the Sovereign. [1]"
+    },
+    {
+      "question": "What is Doctor Who's space ship called?",
+      "expected": "TARDIS",
+      "answer": "He explores the universe in his TARDIS, a sentient time-travelling space ship. [1]"
+    },
+    {
+      "question": "What are the two simple word responses to a decision problem?",
+      "expected": "yes or no",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What is the famous rock called that the Rhine flows around?",
+      "expected": "Lorelei",
+      "answer": "Near Sankt Goarshausen, the Rhine flows around the famous rock Lorelei. [1]"
+    },
+    {
+      "question": "If 1 were to be considered as prime what would the sieve of Eratosthenes yield for all other numbers?",
+      "expected": "only the single number 1",
+      "answer": "Similarly, the sieve of Eratosthenes would not work correctly if 1 were considered a prime: a modified version of the sieve that considers 1 as prime would eliminate all multiples of 1 (that is, all other numbers) and produce as output only the single number 1. [1]"
+    },
+    {
+      "question": "How are incomes distributed in Sweden?",
+      "expected": "more equally",
+      "answer": "Life expectancy in Sweden (80 years) and Japan (82) – where income was more equally distributed – was longer. [1]"
+    },
+    {
+      "question": "Why has the corruption not be in the public view?",
+      "expected": "Because the operations of the armed forces have been traditionally cloaked by the ubiquitous blanket of “state security”",
+      "answer": "Because the operations of the armed forces have been traditionally cloaked by the ubiquitous blanket of “state security”, the corruption has been less in public view, and thus less subject to public scrutiny and notoriety. [1]"
+    },
+    {
+      "question": "What areas did Genghis Khan control at the end of his life?",
+      "expected": "a substantial portion of Central Asia and China",
+      "answer": "Contrary to popular belief, Genghis Khan did not conquer all the areas ultimately part of the Mongol Empire. [2]"
+    },
+    {
+      "question": "Which successor to Henry resumed persecution of the Huguenots?",
+      "expected": "Louis XIII",
+      "answer": "His successor Louis XIII, under the regency of his Italian Catholic mother Marie de' Medici, became more intolerant of Protestantism. [1]"
+    },
+    {
+      "question": "What county was Newcastle a part of until 1400?",
+      "expected": "Northumberland",
+      "answer": "Newcastle was part of the county of Northumberland until 1400, when it became a county itself, a status it retained until becoming part of Tyne and Wear in 1974.[not in citation given] The regional nickname and dialect for people from Newcastle and the surrounding area is Geordie. [1]"
+    },
+    {
+      "question": "On which corner is the shopping center located?",
+      "expected": "Fresno and B streets",
+      "answer": "There have been numerous attempts to revitalize the neighborhood, including the construction of a modern shopping center on the corner of Fresno and B streets, an aborted attempt to build luxury homes and a golf course on the western edge of the neighborhood, and some new section 8 apartments have been built along Church Ave west of Elm St. [1]"
+    },
+    {
+      "question": "What type of authority are ambulatory care pharmacists given in the U.S. federal health care system?",
+      "expected": "full independent prescribing authority",
+      "answer": "In the U.S. federal health care system (including the VA, the Indian Health Service, and NIH) ambulatory care pharmacists are given full independent prescribing authority. [1]"
+    },
+    {
+      "question": "Which single did Beyoncé and Coldplay collaborate on?",
+      "expected": "Hymn for the Weekend",
+      "answer": "On January 7, 2016, Pepsi confirmed to the Associated Press that Beyoncé, who headlined the Super Bowl XLVII halftime show and collaborated with Coldplay on the single \"Hymn for the Weekend\", would be making an appearance. [1]"
+    },
+    {
+      "question": "How far apart are some of the neighborhood's features?",
+      "expected": "all within a few hundred feet of each other",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How can pyrenoids replicate?",
+      "expected": "divide to form new pyrenoids, or be produced \"de novo\"",
+      "answer": "The chloroplasts of some hornworts and algae contain structures called pyrenoids. [1]"
+    },
+    {
+      "question": "What is Cultural Imperialism often referred to as?",
+      "expected": "soft power",
+      "answer": "This internal form of empire has been referred to as \"internal colonialism\". [4]"
+    },
+    {
+      "question": "What company won a free advertisement due to the QuickBooks contest?",
+      "expected": "Death Wish Coffee",
+      "answer": "QuickBooks sponsored a \"Small Business Big Game\" contest, in which Death Wish Coffee had a 30-second commercial aired free of charge courtesy of QuickBooks. [1]"
+    },
+    {
+      "question": "What was the king's first approach to the Huguenots?",
+      "expected": "he sent missionaries, backed by a fund to financially reward converts",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What early Greek wrote about experiments on air and combustion?",
+      "expected": "Philo of Byzantium",
+      "answer": "One of the first known experiments on the relationship between combustion and air was conducted by the 2nd century BCE Greek writer on mechanics, Philo of Byzantium. [1]"
+    },
+    {
+      "question": "What is violating a law which is not the goal of the protest called?",
+      "expected": "Indirect civil disobedience",
+      "answer": "Courts have distinguished between two types of civil disobedience: \"Indirect civil disobedience involves violating a law which is not, itself, the object of protest, whereas direct civil disobedience involves protesting the existence of a particular law by breaking that law.\" During the Vietnam War, courts typically refused to excuse the perpetrators of illegal protests from punishment on the basis of their challenging the legality of the Vietnam War; the courts ruled it was a political question. [1]"
+    },
+    {
+      "question": "What is the name of the region that is not defined by the eight or 10 county definitions?",
+      "expected": "Southern California Megaregion",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What form do complex Gaussian integers have? ",
+      "expected": "a + bi",
+      "answer": "An example of such a domain is the Gaussian integers Z[i], that is, the set of complex numbers of the form a + bi where i denotes the imaginary unit and a and b are arbitrary integers. [1]"
+    },
+    {
+      "question": "What is the speed limit set to reduce consumption?",
+      "expected": "55 mph",
+      "answer": "To help reduce consumption, in 1974 a national maximum speed limit of 55 mph (about 88 km/h) was imposed through the Emergency Highway Energy Conservation Act. [1]"
+    },
+    {
+      "question": "What do unstable 6-carbon molecules become?",
+      "expected": "three-carbon molecules called 3-phosphoglyceric acid",
+      "answer": "The result is unstable six-carbon molecules that immediately break down into three-carbon molecules called 3-phosphoglyceric acid, or 3-PGA. [1]"
+    },
+    {
+      "question": "Who did internet2 partner with ",
+      "expected": "a partnership with Level 3 Communications to launch a brand new nationwide network",
+      "answer": "Internet2 is a not-for-profit United States computer networking consortium led by members from the research and education communities, industry, and government. [1]"
+    },
+    {
+      "question": "What did DFDS cite as the reasons it terminated operations?",
+      "expected": "high fuel prices and new competition from low-cost air services",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Where is another indoor location for a teacher other than a school?",
+      "expected": "academy",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Which cathedral is located in Fenham?",
+      "expected": "Coptic",
+      "answer": "Mary's designed by Augustus Welby Pugin and the Coptic Cathedral located in Fenham. [1]"
+    },
+    {
+      "question": "Who hosted the bandstand show debuted on ABC in 1957?",
+      "expected": "Dick Clark",
+      "answer": "In 1957, ABC Entertainment president Ollie Treiz discovered that the locally produced variety show Bandstand had pulled very strong ratings in the Philadelphia market on WFIL-TV; Treiz ultimately negotiated a deal to take the show national, under the revised title American Bandstand; the show quickly became a social phenomenon by presenting new musical talent and dances to America's youth and helped make a star out of its host, Dick Clark. [1]"
+    },
+    {
+      "question": "What did Luther expound happened to souls after death?",
+      "expected": "sleep in peace",
+      "answer": "This also led Luther to reject the idea of torments for the saints: \"It is enough for us to know that souls do not leave their bodies to be threatened by the torments and punishments of hell, but enter a prepared bedchamber in which they sleep in peace. [2]"
+    },
+    {
+      "question": "Who aide the Reich in Germany in antisemitism?",
+      "expected": "Lutheran clergy and theologians",
+      "answer": "According to the prevailing view among historians, his anti-Jewish rhetoric contributed significantly to the development of antisemitism in Germany, and in the 1930s and 1940s provided an \"ideal underpinning\" for the Nazis' attacks on Jews. [1]"
+    },
+    {
+      "question": "Where was the Archangel Michael shrine located?",
+      "expected": "Monte Gargano",
+      "answer": "William of Apulia tells that, in 1016, Norman pilgrims to the shrine of the Archangel Michael at Monte Gargano were met by Melus of Bari, a Lombard nobleman and rebel, who persuaded them to return with more warriors to help throw off the Byzantine rule, which they did. [1]"
+    },
+    {
+      "question": "In which continent besides Asia were major gains made by the British Empire in the late 19th century?",
+      "expected": "Middle East",
+      "answer": "A resurgence came in the late 19th century, with the Scramble for Africa and major additions in Asia and the Middle East. [1]"
+    },
+    {
+      "question": "What two comedies were featured on ABC's new Wednesday comedy lineup?",
+      "expected": "The Middle and Modern Family",
+      "answer": "Among the few bright spots during this season were the midseason crime dramedy Castle as well as the success of two family sitcoms that anchored the network's revamped Wednesday comedy lineup, The Middle and Modern Family, the latter of which was both a critical and commercial success. [1]"
+    },
+    {
+      "question": "What two fields of theoretical computer science closely mirror computational complexity theory?",
+      "expected": "analysis of algorithms and computability theory",
+      "answer": "Closely related fields in theoretical computer science are analysis of algorithms and computability theory. [1]"
+    },
+    {
+      "question": "Why is the current sea level rising?",
+      "expected": "tectonic subsidence",
+      "answer": "In the southern North Sea, due to ongoing tectonic subsidence, the sea level is still rising, at the rate of about 1–3 cm (0.39–1.18 in) per century (1 metre or 39 inches in last 3000 years). [1]"
+    },
+    {
+      "question": "What type of sentences were the protesters given?",
+      "expected": "suspended sentences",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What did Luther contend the Jews to be?",
+      "expected": "the devil's people",
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Missing self desribes cells that only have small amounts of what cell-surface marker?",
+      "expected": "MHC I (major histocompatibility complex)",
+      "answer": "Rather, NK cells destroy compromised host cells, such as tumor cells or virus-infected cells, recognizing such cells by a condition known as \"missing self.\" This term describes cells with low levels of a cell-surface marker called MHC I (major histocompatibility complex) – a situation that can arise in viral infections of host cells. [1]"
+    },
+    {
+      "question": "What kind of war did Luther support against the Turks, even if he did not oppose a religious war?",
+      "expected": "secular war",
+      "answer": "On the other hand, in keeping with his doctrine of the two kingdoms, Luther did support non-religious war against the Turks. [1]"
+    },
+    {
+      "question": "Maududi was trained as a lawyer, but chose what professional for himself instead?",
+      "expected": "journalism",
+      "answer": "Trained as a lawyer he chose the profession of journalism, and wrote about contemporary issues and most importantly about Islam and Islamic law. [1]"
+    },
+    {
+      "question": "Where does Khomeini's beliefs fall as compared to Mawdudi and Qutb?",
+      "expected": "somewhere between",
+      "answer": "The views of Ali Shariati, ideologue of the Iranian Revolution, had resemblance with Mohammad Iqbal, ideological father of the State of Pakistan, but Khomeini's beliefs is perceived to be placed somewhere between beliefs of Sunni Islamic thinkers like Mawdudi and Qutb. [1]"
+    },
+    {
+      "question": "What television trend are Charlies Angels and Three's Company an example of?",
+      "expected": "jiggle TV",
+      "answer": "Charlie's Angels and Three's Company (which debuted in 1977) were two prime examples of a trend among the major networks during the 1970s known as \"jiggle TV\", featuring attractive, often buxom, women in main and guest roles. [1]"
+    },
+    {
+      "question": "How is dioxygen most simply described?",
+      "expected": "covalent double bond",
+      "answer": "The bond can be variously described based on level of theory, but is reasonably and simply described as a covalent double bond that results from the filling of molecular orbitals formed from the atomic orbitals of the individual oxygen atoms, the filling of which results in a bond order of two. [1]"
+    },
+    {
+      "question": "What was the one linear HD channel Virgin Media carried from November 2006 to July 2009?",
+      "expected": "BBC HD",
+      "answer": "Virgin Media (re-branded in 2007 from NTL:Telewest) started to offer a high-definition television (HDTV) capable set top box, although from 30 November 2006 until 30 July 2009 it only carried one linear HD channel, BBC HD, after the conclusion of the ITV HD trial. [1]"
+    },
+    {
+      "question": "On what yard line did Carolina begin with 4:51 left in the game?",
+      "expected": "24",
+      "answer": "With 4:51 left in regulation, Carolina got the ball on their own 24-yard line with a chance to mount a game-winning drive, and soon faced 3rd-and-9. [1]"
+    },
+    {
+      "question": "How many BSkyB channels were available to customers prior to October 2005?",
+      "expected": "three",
+      "answer": "Prior to October 2005, three BSkyB channels were available on this platform: Sky News, Sky Three, and Sky Sports News. [1]"
+    },
+    {
+      "question": "What BBC radio station will carry the game in the United Kingdom?",
+      "expected": "BBC Radio 5",
+      "answer": "In accordance with contractual rules, the rest of the stations in the Broncos and Panthers radio networks will either carry the Westwood One feed or not carry the game at all. [4]"
+    },
+    {
+      "question": "Where is 97% of the population located?",
+      "expected": "Bantu and Nilotic",
+      "answer": "As of the census of 2000, there were 427,652 people, 140,079 households, and 97,915 families residing in the city. [2]"
+    },
+    {
+      "question": "How many forced fumbles did Von Miller have during the Super Bowl 50 game?",
+      "expected": "2",
+      "answer": "Denver linebacker Von Miller was named Super Bowl MVP, recording five solo tackles, 2½ sacks, and two forced fumbles. [1]"
+    },
+    {
+      "question": "Who was the Panthers head coach for the 2015 season?",
+      "expected": "Rivera",
+      "answer": "Following their loss in the divisional round of the previous season's playoffs, the Denver Broncos underwent numerous coaching changes, including a mutual parting with head coach John Fox (who had won four divisional championships in his four years as Broncos head coach), and the hiring of Gary Kubiak as the new head coach. [4]"
+    },
+    {
+      "question": "What is the prize offered for finding a solution to P=NP?",
+      "expected": "$1,000,000",
+      "answer": "Similarly, because all NP problems can be reduced to the set, finding an NP-complete problem that can be solved in polynomial time would mean that P = NP. [2]"
+    },
+    {
+      "question": "What was the final score for Super Bowl XXXIII?",
+      "expected": "34–19",
+      "answer": "Elway stated, \"We've had Super Bowl success in our white uniforms.\" The Broncos last wore matching white jerseys and pants in the Super Bowl in Super Bowl XXXIII, Elway's last game as Denver QB, when they defeated the Atlanta Falcons 34–19. [5]"
+    },
+    {
+      "question": "What is the name of the quarterback who was 38 in Super Bowl XXXIII?",
+      "expected": "John Elway",
+      "answer": "The past record was held by John Elway, who led the Broncos to victory in Super Bowl XXXIII at age 38 and is currently Denver's Executive Vice President of Football Operations and General Manager. [1]"
+    },
+    {
+      "question": "Who designed the ceiling and stained-glass windows of the Green Dining Room?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What was it called when Tesla lit a wireless gas-discharge lamp using a high-frequency, high-voltage alternating current?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How old were the fossils found in China?",
+      "expected": null,
+      "answer": "Fossils found in Kenya suggest that primates roamed the area more than 20 million years ago. [2]"
+    },
+    {
+      "question": "What are the hairs on ctenophores called?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What is the exchange of heat associated with?",
+      "expected": null,
+      "answer": "The symptoms of inflammation are redness, swelling, heat, and pain, which are caused by increased blood flow into tissue. [2]"
+    },
+    {
+      "question": "What was Norman Cantor's theory about the plague?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What did Tesla see during his strange illnesses when he was young?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Who is the primary rival of the Harvard Crimson hockey team?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "In which year did the gallery devoted to Chinese art open?",
+      "expected": null,
+      "answer": "Zachęta National Gallery of Art, the oldest exhibition site in Warsaw, with a tradition stretching back to the mid-19th century organises exhibitions of modern art by Polish and international artists and promotes art in many other ways. [3]"
+    },
+    {
+      "question": "What town is surrounded by Jacksonville?",
+      "expected": null,
+      "answer": "It is surrounded by the last of the ancient churchyards to retain its original character. [4]"
+    },
+    {
+      "question": "What factors negatively impacted Jacksonville following the war?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "When was the great plague of London?",
+      "expected": null,
+      "answer": "In the 1630s about 7,000 out of 20,000 inhabitants of Newcastle died of plague, more than one-third of the population. [1]"
+    },
+    {
+      "question": "What is the weakest main interaction?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "When did the Chinese famine begin?",
+      "expected": null,
+      "answer": "The final years of the Yuan dynasty were marked by struggle, famine, and bitterness among the populace. [2]"
+    },
+    {
+      "question": "When was the first measurement of the value of the Newton Universal Gravitation Constant?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": " Where were missing patents later found?",
+      "expected": null,
+      "answer": "angers, women's status, social mobility, even numbers of patents issued) in countries and states with higher inequality. [2]"
+    },
+    {
+      "question": "What was the name of Westinghouse's company?",
+      "expected": null,
+      "answer": "The WJZ calls would later be reassigned to the then-ABC affiliate in Baltimore in 1959, in an historical nod to the fact that WJZ was originally established by the Baltimore station's owner at the time, Westinghouse. [1]"
+    },
+    {
+      "question": "The RIBA's drawing collection of what Italian architect is considered the largest in the world?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "A reaction against industrialiazation contributed to the development of what artistic movement in the late 19th centurY",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What does the beroida have instead of feeding appendages?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What direction do ctenophore swim?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "When did Tesla start working on the problem of energy and matter?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What is the 16th century known as the start of?",
+      "expected": null,
+      "answer": "During the 16th and 17th centuries, in particular at the height of its power under the reign of Suleiman the Magnificent, the Ottoman Empire was a powerful multinational, multilingual empire controlling much of Southeast Europe, Western Asia, the Caucasus, North Africa, and the Horn of Africa. [1]"
+    },
+    {
+      "question": "When did Tesla claim to have built the weapon?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Who designed the largest item from Italy that is part of the V&A sculpture collection?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Who designed the main façade that stretches along Cromwell Gardens?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What do ctenophores have that no other animals have?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Why was Tesla returned to Gospic?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How many people, at most, have died of plague in Baghdad? ",
+      "expected": null,
+      "answer": "In the 1630s about 7,000 out of 20,000 inhabitants of Newcastle died of plague, more than one-third of the population. [1]"
+    },
+    {
+      "question": "What does the Beroe eat? ",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How many residential dorms house upper class, sophomore, Jr, and Sr students?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Where did Tesla move in 1881?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What was the forerunner of the modern-day IEEE?",
+      "expected": null,
+      "answer": "This language was the forerunner of Modern English; but while the dialects of other English regions have been heavily altered by the influences of other foreign languages—particularly Latin and Norman French—the Geordie dialect retains many elements of the old language. [2]"
+    },
+    {
+      "question": "On some nights how late did Tesla work until?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Who transported Tesla's ashes from the US.",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What does ctenophore use to capture prey?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How many total volumes are in the Harvard library system?",
+      "expected": null,
+      "answer": "The University of Chicago Library system encompasses six libraries that contain a total of 9.8 million volumes, the 11th most among library systems in the United States. [1]"
+    },
+    {
+      "question": "When was the Cretaceous-Paleogen extinction occur?",
+      "expected": null,
+      "answer": "Following the Cretaceous–Paleogene extinction event, the extinction of the dinosaurs and the wetter climate may have allowed the tropical rainforest to spread out across the continent. [1]"
+    },
+    {
+      "question": "Why are researchers struggling to identify the history of the plague?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "For what occasion was he put on the cover?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "In what language were the classes given?",
+      "expected": null,
+      "answer": "In 2012-2013, the Core classes at Chicago were limited to 17 students, and are generally led by a full-time professor (as opposed to a teaching assistant). [1]"
+    },
+    {
+      "question": "In what year was Nikola Tesla born? ",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What liberal succeeded Joseph Willard as president?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "The long tentacles on the pleurbrachia are protected by what?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What was intended for the site of the former boiler house?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Who produces a list of requirements for a project, giving an overall view of the project's goals?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "When did the Cretaceous-Paleogene extinction happen?",
+      "expected": null,
+      "answer": "Following the Cretaceous–Paleogene extinction event, the extinction of the dinosaurs and the wetter climate may have allowed the tropical rainforest to spread out across the continent. [1]"
+    },
+    {
+      "question": "Who designed the plaster work in the Art Library?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How many French people were lost to plague between 1628-31?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What force changes an objects direction of travel?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Which two British sculptors are now represented with the opening of the new galleries?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How old was Tesla when he died?",
+      "expected": null,
+      "answer": "The Galician–Volhynian Chronicle alleges he was killed by the Western Xia in battle, while Marco Polo wrote that he died after the infection of an arrow wound he received during his final campaign. [2]"
+    },
+    {
+      "question": "What disease did Tesla contract in 1873?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How many were killed by plague in Naples in 1656?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "When did Tesla admit to a reporter that maybe he'd sacrificed too much by not having a relationship?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "how long did Tesla spend redesigning the motor and generators?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "The material in the V&A theatre collection is available for which use?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What did Tesla's teachers believe he was doing while in school?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Who introduced plague to Europe?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How big were his artificial bolts?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What do some sources say Nikola's brother died from?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What type of climate does Jacksonville have?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What led to the production of tea paraphernalia such as china and caddies during the Georgian period?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What are some proposals to connect campuses?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What caused Jacksonville's tourism to become less desirable at the latter half of the 19th century?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What was one of Tesla's books where articles can be read?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "At what speed did the turbine operate?",
+      "expected": null,
+      "answer": "In electricity production, the high speed of turbine rotation matches well with the speed of modern electric generators, which are typically direct connected to their driving turbines. [2]"
+    },
+    {
+      "question": "How much did Westinghouse pay for Tesla's patents in order to escape its financial problems?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Which outbreak was associated with troops in the thirty years war?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What association did Tesla demonstrate his radio wave theories to?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Which of Tesla's inventions was used in radio development?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "The paintings donated by John Sheepshanks were by artists of which nationality?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What was constructed between 1978 and 1982 to link the Henry Cole wing to the rest of the museum?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What did Tesla work on in 1888?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Who are likely participants in creating an overall plan for the financial management of the building construction project?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What was the first year that Yale and Harvard played football?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How are forces classified with regard to push and pull strengt?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "In which county does Jacksonville reside?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Besides the V&A's, whose collections are under the responsibility of conservators at the V&A?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How long did plague last in the Ottoman empire?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Other than his scientific achievements what was Tesla famous for?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What has an equivalence between mass and space-time?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What is the repulsive force of close range atom interaction?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "To which year does the new sculpture galleries now encompass?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Where are the Harvard medical, Dental and school of Public Health located?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Who were the sculpture galleries that opened in 2006 named after?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Harvard - Yale Regatta predates \"The Game\" by how many years?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "To where were the belongings taken?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Milutin Tesla died at what age?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Which area is responsible for the long-term preservation of the V&A collections?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What happened to Tesla's belongings?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How did Morgan react to the request?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What includes pressure terms when calculating area in volume?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What is the total number of professors, instructors, and lecturers at Harvard?",
+      "expected": null,
+      "answer": "The University of Chicago also agreed to provide affiliated schools with books and scientific apparatus and supplies at cost; special instructors and lecturers without cost except travel expenses; and a copy of every book and journal published by the University of Chicago Press at no cost. [4]"
+    },
+    {
+      "question": "Who came up with the concept that falling objects fell at the same speed regardless of weight?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Who challenged the plague theory first?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What specific type of Ctenophore was introduced into the Black Sea?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What is the newer, more widely accepted theory behind the spread of the plague?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Who licensed Tesla's induction motor?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Whose society portraits from the late 19th to early 20th centuries does the V&A hold?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How much did Tesla receive from the sale of Wardenclyffe?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Aside from being located on the coast, what contributes to Jacksonville's lack of cold weather?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How old was Tesla when he wrote that he'd completed his dynamic theory of gravity?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What can orthogonal forces be when there are three components with two at right angles to each other?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What does the Secretariat Wing house?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What was Tesla's position at the Budapest Telephone Exchange?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How do you determine the acceleration of a rope when two people are pulling it?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Of what material were the death rays pellets made?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How much of Paris' population was killed by the plague?",
+      "expected": null,
+      "answer": "In the 1630s about 7,000 out of 20,000 inhabitants of Newcastle died of plague, more than one-third of the population. [3]"
+    },
+    {
+      "question": "Other than New York where did Tesla conduct experiments?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What was the name of the storm that hit Jacksonville in May of 2012?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Who served his dinner?",
+      "expected": null,
+      "answer": "Over dinner, Washington presented Saint-Pierre with the letter from Dinwiddie demanding an immediate French withdrawal from the Ohio Country. [1]"
+    },
+    {
+      "question": "Who is the museum named for?",
+      "expected": null,
+      "answer": "The phrase retains this association with Doctor Who, to the point that in 1991 the Museum of the Moving Image in London named their exhibition celebrating the programme \"Behind the Sofa\". [4]"
+    },
+    {
+      "question": "What are the 3 post popular libraries for undergraduates in the Harvard system?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "The National Art Library at the V&A is known by what other name?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "In what way do idea strings transmit tesion forces?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What did Tesla think could improve the brain's intelligence?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Why did the police bring Tesla back to Gospic?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What is the derivative of an object's changing momentum called?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Which lone female architect listed above is represented in the collection?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What day was Tesla's funeral?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Where do scientists think all of the plagues originated from?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Which uses of sculpture are represented in the collection?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Where was the burial site used for testing located?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Which British sculptor whose work include the Queen Victoria memorial in front of Buckingham Palace is included in the V&A collection?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Who did a morphologically analysis in 1985 that concluded cydippids are not monophyletic?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What was another possible reason that Tesla and Edison did not get the award?.",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Which theory of Einstein's did Tesla speak critically toward?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What is another term for x-ray imaging?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What was Tesla's idea regarding Earth?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What is the jelly-like susbtance called?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How many visitors did the Britain Can Make It exhibition attract?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What does the W and Z boson exchange create?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Who designed the  Möllendorff Dinner Service?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How many years does the V&A's collections span?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How much correspondence did Tesla send Morgan in the five years following 1901?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What are ctenophora commonly known as?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Most of the Chinese works of art in the Far Eastern collections date from which two dynasties?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What is a complex net of contracts and other legal obligations?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What is the time period represented in the museum's textiles collection?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Most of the objects in the Japanese art collection is dated to which time period?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "In which city was Tesla's consultant job for Westinghouse?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How great were the losses suffered in the the financial crisis of 2008-09 to Harvard endowment?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Who purchased or commissioned the works of European artists included the British galleries of the V&A?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "In what year were Tesla's motor and transformer designs licensed to Westinghouse?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What equation desribed the physics of force before the current Schrodinger equation?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What financial issue is notoriously prevalent in the construction field?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Where can population estimates be extrapolated from?",
+      "expected": null,
+      "answer": "According to 2009 estimates, HIV prevalence is about 6.3% of the adult population. [3]"
+    },
+    {
+      "question": "Which sculpture by Michelangelo has a full-size replica in the Cast Courts?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "From which period did the objects in the Soulages collection come from?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "When did Tesla first encounter Alfred S. Brown",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What could Tesla perform in his head?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What does AC stand for?",
+      "expected": null,
+      "answer": "Other important complexity classes include BPP, ZPP and RP, which are defined using probabilistic Turing machines; AC and NC, which are defined using Boolean circuits; and BQP and QMA, which are defined using quantum Turing machines. #P is an important complexity class of counting problems (not decision problems). [1]"
+    },
+    {
+      "question": "Fossils found that were believed to be ctenophores were how old?",
+      "expected": null,
+      "answer": "Fossils found in Kenya suggest that primates roamed the area more than 20 million years ago. [2]"
+    },
+    {
+      "question": "Who inspects the building periodically to ensure that the construction adheres to the approved plans and the local building code?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What was Tesla's father's original plans for Tesla?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Before dinner what were Tesla's working hours?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How many city officials were indicted due to corruption?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Why is the collection dominated by fashionable clothes made for special occasions?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Many construction companies are now placing more emphasis on what?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What was one example of a non-French painting was included in the Jones bequest of 1882?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What river runs alongside Jacksonville?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How does cooling of the local environment affect the mnemiopsis?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Who was responsible for the decorations of the Centre Refreshment Room?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What do the strains of y. pestis suggest abut the plague?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Why are ctenophores extremely rare as fossils?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What percent of untreated victims of the plague die within 8 days?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What did Tesla do in December 1878?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Which group keep the eggs are fertilized and kept inside the parent's body until they hatch?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How did Tesla attend the university?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What was the population Jacksonville city as of 2010?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "In Newton's second law, what are the units of mass and force in relation to microscales?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What is the only form potential energy can change into?",
+      "expected": null,
+      "answer": "Like mitochondria, chloroplasts use the potential energy stored in an H+, or hydrogen ion gradient to generate ATP energy. [1]"
+    },
+    {
+      "question": "When was his lab destroyed?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "when did tesla begin researching x-ray imaging?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Juvenile platyctenids act like what?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How high do plague fevers run?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How fast were the winds around St. Augustine in the 1964 hurricane?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "A decision made by what entity restored Tesla's patents?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Where did he live while he was looking good?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Britain's support of France in which war led to Rodin donating many of his sculptures to the V&A?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "To which year has the Rococo Augustus Rex Bureau Cabinet been dated?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "When did a plague-ridden ship land in Norway?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What can construction projects suffer from?",
+      "expected": null,
+      "answer": "Wars and construction projects had drained the Mongol treasury. [1]"
+    },
+    {
+      "question": "What did Newton's mechanics affect?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What type of religious behavior was Tesla against?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Along with the American Institute of Electrical Engineers what other institute eventually became the IEEE?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "During which years was the plague present in Islamic countries?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "The V&A has the world's most comprehensive collection of sculptures from which period?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What Italian painter was depicted in the main bronze door entrance of the museum?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What is sometimes impossible to model?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Approximately how many silver and gold objects does the V&A have it its collection?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Who allegedly coined the name Black Death?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What was Nikola Tesla's ethnicity?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "Along what geographic feature are nine residential houses located?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "At what temperature do weak and electromagnetic forces appear the same?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "The Codex Forster is a collection of notebooks by which famous Italian Renaissance polymath?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "How many individual libraries make up the main school library?",
+      "expected": null,
+      "answer": "The University of Chicago Library system encompasses six libraries that contain a total of 9.8 million volumes, the 11th most among library systems in the United States. [1]"
+    },
+    {
+      "question": "What bargain did his father make with him if Tesla recovered?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    },
+    {
+      "question": "What theory accounted for the Mercury problem?",
+      "expected": null,
+      "answer": "Not covered in the documents."
+    }
+  ]
+}

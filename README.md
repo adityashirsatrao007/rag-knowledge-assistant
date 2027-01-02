@@ -1,116 +1,156 @@
-<div align="center">
-
 # RAG Knowledge Assistant
 
-**Retrieval-Augmented Generation over your documents, with grounded citations.**
-
-> **⚡ Impact:** runs offline with no model downloads or API keys · hybrid BM25 + dense (Chroma) · every answer grounded with source citations
-
-FastAPI · Chroma · sentence-transformers · BM25 hybrid retrieval · Docker
+Ask questions about your own documents and get answers that cite the passage they came from, or a clear "not covered".
 
 [![CI](https://github.com/adityashirsatrao007/rag-knowledge-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/adityashirsatrao007/rag-knowledge-assistant/actions/workflows/ci.yml)
-[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **[Try the live demo](https://adityashirsatrao007.github.io/rag-demo/)**: ask 48 Wikipedia articles, or your own PDF, a question. It runs in your browser.
 
-</div>
+![The live demo answering "Where did Nikola Tesla die?" with "New Yorker Hotel" and a link to the source paragraph](figures/demo.png)
 
-A production-shaped RAG service that chunks and embeds documents into a **Chroma** vector store, retrieves with **hybrid search (dense + BM25)** to answer questions, and returns every answer with **citations back to the source document**.
+**What's measured here** ([details](#evaluation))
 
-Works offline out of the box: it prefers `sentence-transformers` embeddings when installed, and falls back to a zero-download hashing embedder so the full pipeline runs with no model downloads or API keys. Plug in any OpenAI-compatible endpoint (`OPENAI_API_KEY` / `LLM_BASE_URL`) for LLM-backed answers.
+| | |
+| --- | --- |
+| Right paragraph ranked first, 1,000 SQuAD questions | 75.2% with BM25, 75.7% with hybrid search, **88.6% with reranking** |
+| Right paragraph in the top five | **98.2%** |
+| Questions the documents don't cover, declined | **88%** with a local 3B model |
 
-![Curved library walls of books around a staircase, standing in for retrieval across a document corpus](figures/retrieval-corpus.jpg)
+Built with FastAPI, Chroma, BM25, ONNX Runtime and Docker. No torch needed.
 
-*Image: StockSnap.io, released under CC0.*
-
-## Features
-
-- **Hybrid retrieval** — vector similarity and BM25 keyword scoring, combined with reciprocal rank fusion ([measured below](#evaluation))
-- **Grounded answers** — every response carries source citations
-- **Pluggable LLM layer** — OpenAI, any OpenAI-compatible API, or a free local extractive answerer
-- **Retrieval benchmark** — `scripts/benchmark.py` scores vector, BM25 and hybrid search on 1,000 SQuAD questions
-- **Production shape** — FastAPI service, Docker + docker-compose, tests in CI
-
-## Architecture
+## How it works
 
 ```
-docs/ ──▶ chunker ──▶ embedder ──▶ Chroma vector store
-                                       │
-ask ──▶ retrieve (vector + BM25) ──▶ rank fusion ──▶ LLM ──▶ answer + citations
+documents ─▶ chunks ─▶ MiniLM embeddings ─▶ Chroma
+
+question ─┬▶ vector search ─┐
+          └▶ BM25 search ───┴▶ rank fusion ─▶ cross-encoder ─▶ LLM ─▶ citation check ─▶ answer
+                                              (RERANK=on)
 ```
+
+- **Search** ([`app/rag.py`](app/rag.py)): vector and BM25 results are merged with reciprocal rank fusion, which needs no score calibration.
+- **Reranking** ([`app/rerank.py`](app/rerank.py)): a cross-encoder reads the question with each of the top 20 passages and reorders them.
+- **Citations** ([`app/answers.py`](app/answers.py)): the LLM sees numbered passages and cites them as `[1]`. Numbers that match no passage are removed, and an answer left with none is marked `uncited`. This proves the cited passage was retrieved, not that it supports the sentence.
+- **No LLM needed**: without one, the service quotes the best-matching sentence, or declines when the passages share too little with the question.
 
 ## Quick start
 
-```bash
-cd rag-knowledge-assistant
-
-# 1. (Optional) embed your own PDFs/txt into the vector store
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-python scripts/ingest.py --path ./data/sample_docs --store ./chroma_db
-
-# 2. Run the API (free local answer mode, no API key needed)
-uvicorn app.main:app --reload
-
-# 3. Ask a question
-curl -X POST localhost:8000/ask \
-  -H "Content-Type: application/json" \
-  -d '{"query": "What is the revenue share model?"}'
-
-# 4. Run the evaluation suite
-python scripts/evaluate.py --store ./chroma_db
-```
-
-Or run everything with Docker:
+With Docker, on the sample documents in `data/`:
 
 ```bash
 docker compose up --build
 ```
 
-Set `OPENAI_API_KEY` (or `LLM_BASE_URL` for any OpenAI-compatible endpoint) to use a real LLM. Without it the API falls back to an extractive answerer so the project is always demonstrable.
+Or with Python 3.12 (the first start downloads a 79 MB embedding model):
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app
+```
+
+Then ask:
+
+```bash
+curl -X POST localhost:8000/ask \
+  -H "Content-Type: application/json" \
+  -d '{"query": "What is the revenue share model?"}'
+```
+
+```json
+{
+  "answer": "The revenue share model is 70% to the host and 30% to the platform for marketplace transactions. [1]",
+  "status": "answered",
+  "citations": [{"number": 1, "source": "sample_docs/business.txt"}],
+  "sources": ["..."],
+  "retrieval_time_ms": 14.2,
+  "provider": "extractive-fallback"
+}
+```
+
+`status` is `answered`, `uncited` or `not_covered`. Interactive API docs are at `/docs`.
+
+To use your own documents, put `.txt`, `.md` or `.pdf` files in `data/` and call `POST /ingest?path=data`, or run `python scripts/ingest.py --path <folder>`.
+
+To use an LLM, set `OPENAI_API_KEY`, or point at any OpenAI-compatible server, such as a local Ollama:
+
+```bash
+RERANK=on LLM_BASE_URL=http://localhost:11434/v1 LLM_MODEL=qwen2.5:3b uvicorn app.main:app
+```
 
 ## Evaluation
 
-1,000 questions sampled from SQuAD 1.1 dev, searched against all 2,067 of its
-paragraphs. A question counts when its own paragraph is found.
+### Retrieval
 
-| Embedder | Search | Recall@1 (95% interval) | Recall@5 | MRR@10 |
-| --- | --- | --- | ---: | ---: |
-| any | BM25 only | 0.752 (0.725 to 0.778) | 0.911 | 0.823 |
-| all-MiniLM-L6-v2 | vector only | 0.647 (0.619 to 0.677) | 0.890 | 0.754 |
-| all-MiniLM-L6-v2 | **hybrid** | **0.756 (0.730 to 0.784)** | **0.948** | **0.842** |
-| offline hashing | vector only | 0.412 (0.381 to 0.443) | 0.601 | 0.492 |
-| offline hashing | hybrid | 0.513 (0.481 to 0.546) | 0.740 | 0.620 |
+Two public datasets with the same embedding model (all-MiniLM-L6-v2). Brackets are 95% bootstrap intervals.
 
-- With a real embedding model, hybrid search finds the right paragraph in the top
-  five more often than either method alone. At rank one it only ties BM25.
-- The offline hashing embedder is a convenience for running without downloads. It
-  drags hybrid search below plain BM25, so don't use it where quality matters.
-- SQuAD questions were written while looking at the paragraph, so they share words
-  with it. That favours BM25 more than real user questions would.
+**SQuAD 1.1 dev**: 1,000 questions, each looking for its own paragraph among 2,067.
+
+| Search | Recall@1 | Recall@5 | MRR@10 | nDCG@10 |
+| --- | --- | ---: | ---: | --- |
+| vector only | 0.647 (0.619 to 0.677) | 0.889 | 0.754 | 0.799 (0.781 to 0.817) |
+| BM25 only | 0.752 (0.725 to 0.778) | 0.911 | 0.823 | 0.855 (0.837 to 0.871) |
+| hybrid | 0.757 (0.730 to 0.784) | 0.948 | 0.843 | 0.876 (0.862 to 0.891) |
+| **hybrid + reranker** | 0.886 (0.865 to 0.905) | 0.982 | 0.928 | 0.943 (0.932 to 0.953) |
+
+**SciFact** (BEIR test set): 300 scientific claims, looking for the evidence among 5,183 abstracts.
+
+| Search | Recall@1 | Recall@5 | MRR@10 | nDCG@10 |
+| --- | --- | ---: | ---: | --- |
+| vector only | 0.503 (0.449 to 0.561) | 0.747 | 0.628 | 0.671 (0.628 to 0.717) |
+| BM25 only | 0.481 (0.425 to 0.546) | 0.686 | 0.590 | 0.625 (0.582 to 0.676) |
+| hybrid | 0.536 (0.484 to 0.596) | 0.754 | 0.655 | 0.694 (0.652 to 0.740) |
+| **hybrid + reranker** | 0.563 (0.511 to 0.623) | 0.774 | 0.672 | 0.707 (0.666 to 0.752) |
+
+- On SQuAD the reranker puts the right paragraph first 12.9 points more often than hybrid search (95% interval 10.3 to 15.5).
+- On SciFact it makes no clear difference: the interval for the nDCG@10 gain (-0.011 to 0.037) includes zero. The reranker was trained on web search questions, not scientific claims.
+- SQuAD questions were written while looking at the paragraph, so they share words with it. That flatters BM25 compared with real user questions.
+- This BM25 is simpler than the one in the [BEIR paper](https://arxiv.org/abs/2104.08663), which reports nDCG@10 of 0.665 on SciFact. It has no stemming and searches 700-character chunks.
+- Reranking costs time: a median of 483 ms per SQuAD question on a 4-core CPU, against 67 ms for hybrid search (200 questions). That is why it is off by default.
+- Without the embedding model, the offline hashing embedder (`EMBEDDER=hash`) drags hybrid recall@1 down to 0.515, below plain BM25. It exists for tests.
+
+### Answers and citations
+
+Eight of SQuAD's 48 articles are left out of the index. Questions about the rest should be answered and cited, and questions about those eight should be declined.
+
+| | No LLM (quotes a sentence) | Qwen2.5-3B, 4-bit, on a CPU |
+| --- | --- | --- |
+| Questions | 200 covered, 200 not | 75 covered, 75 not |
+| Right answer, of covered questions | 70% (63 to 76) | 75% (64 to 84) |
+| Cites the right paragraph, of covered questions | 78% (72 to 84) | 88% (81 to 95) |
+| Attempts an answer, of covered questions | 84% (78 to 89) | 96% (91 to 100) |
+| Declines, of questions not covered | 86% (82 to 91) | 88% (80 to 95) |
+
+The model column has fewer questions, so its intervals are wide and mostly overlap with plain quoting. The model answers more often, and when it should have declined it usually leaned on a loosely related passage. In a few replies it gave only a citation, and the service quoted a sentence instead.
+
+"Right answer" means the reply contains SQuAD's answer text, so a correct paraphrase counts as wrong. The cut-off for declining without an LLM, and the LLM prompt, were chosen on separate questions (`--split tune`). Every reply is in [`results/`](results/).
+
+### Reproduce it
 
 ```bash
-EMBEDDER=onnx python scripts/benchmark.py --out results/squad-onnx.json
+pip install -r requirements-dev.txt
+RERANK=on python scripts/benchmark.py --out results/squad-onnx.json
+RERANK=on python scripts/benchmark.py --dataset scifact --out results/scifact-onnx.json
+RERANK=on python scripts/evaluate_answers.py --out results/answers-extractive.json
+RERANK=on LLM_BASE_URL=... LLM_MODEL=... python scripts/evaluate_answers.py --questions 75 --out results/answers-llm.json
 ```
 
-The script downloads SQuAD (CC BY-SA 4.0) on first use. Raw results are in
-[`results/`](results/).
+The datasets download on first use. Vector search is approximate, so numbers can move in the third decimal.
 
-### Choosing the embedder
+`scripts/evaluate.py` is a quick hit-rate check for your own documents and questions (`data/eval_questions.json`).
 
-| `EMBEDDER` | What runs |
-| --- | --- |
-| `auto` (default) | all-MiniLM-L6-v2 if `sentence-transformers` is installed, otherwise hashing |
-| `onnx` | all-MiniLM-L6-v2 through ONNX Runtime, without torch (79 MB download). With `tokenizers` 1.0 it fails on Chroma 1.5.9; use `pip install "tokenizers<0.22"` |
-| `hash` | Offline hashing, no download |
+## Settings
 
-Use the same setting for ingesting and asking. Stores built with the hashing
-embedder before this setting existed need to be ingested again.
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `EMBEDDER` | `auto` | `auto` and `onnx` both run all-MiniLM-L6-v2, `auto` through `sentence-transformers` if you install it. `hash` needs no download. |
+| `RERANK` | `off` | `on` adds the cross-encoder (91 MB download). |
+| `OPENAI_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL` | none | The LLM. Without a key or URL, answers are quotes. |
+| `DATA_DIR` | `./data` | The only folder `/ingest` can read. Indexed on first start. |
+| `STORE_PATH` | `./chroma_db` | Where Chroma keeps its index. |
 
-`scripts/evaluate.py` is a quick check of your own documents: it reports hit-rate
-on `data/eval_questions.json`, which starts with 3 questions over the 2 sample files.
+Use the same `EMBEDDER` for ingesting and asking. To switch, delete the store and ingest again.
 
 ## Live demo
 
@@ -129,7 +169,7 @@ Measured on the demo's own code ([`results/demo.json`](results/demo.json)):
 | Answerable questions wrongly declined (same 200) | 0.095 |
 | Off-topic questions declined (20 written by hand) | 0.80 |
 
-Retrieval is a little below the table above because the models are quantized and the
+Retrieval is a little below the SQuAD hybrid row because the models are quantized and the
 question sample differs. The cut-off for declining was tuned with the same 20 off-topic
 questions, so expect less on new ones.
 
@@ -141,28 +181,27 @@ python -m http.server --directory demo                # open http://localhost:80
 
 The indexed text in `demo/data/` is from SQuAD 1.1 (CC BY-SA 4.0), not MIT.
 
-## Project layout
+## Limits
+
+- The API has no login or rate limit. Put it behind something that does before exposing it.
+- Every caller can search every document.
+- BM25 is held in memory and rebuilt when documents change, which suits thousands of chunks, not millions.
+- Scanned PDFs have no text to index.
+
+## Development
+
+```bash
+ruff check . && pytest   # offline, no model downloads
+```
 
 ```
-app/                 FastAPI application (ingest, ask, RAG orchestration)
-demo/                Live demo that runs in the browser
-scripts/             CLI entry points (ingest, evaluate, benchmark, build_demo)
-results/             Benchmark output
-data/                sample documents + evaluation question set
-tests/               RAG and retrieval tests (run in CI)
+app/       API, ingestion, retrieval, reranking, citations
+scripts/   ingest, benchmark, evaluate_answers, evaluate, build_demo
+demo/      browser demo
+results/   benchmark output
+tests/     run in CI
 ```
 
 ## License
 
-[MIT](LICENSE)
-
-## Contributing
-
-Contributions are welcome! For significant changes, please open an issue first to discuss the proposal.
-
-1. Fork the repository and create a feature branch.
-2. Make your changes (add tests where applicable).
-3. Ensure the CI workflow passes.
-4. Open a pull request with a clear description.
-
-This project is released under the MIT License — see [`LICENSE`](LICENSE).
+[MIT](LICENSE). SQuAD and SciFact have their own licences.

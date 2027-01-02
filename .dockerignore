@@ -1,0 +1,10 @@
+.git
+.venv
+chroma_db
+demo
+figures
+node_modules
+results
+data/squad-dev-v1.1.json
+data/scifact
+**/__pycache__

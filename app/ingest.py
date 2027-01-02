@@ -1,11 +1,15 @@
 """Document chunking, embedding, and vector-store ingestion."""
 
+import importlib.util
 import os
 import zlib
 
 import chromadb
 from chromadb.utils import embedding_functions
 from pypdf import PdfReader
+
+EXTENSIONS = (".txt", ".md", ".pdf")
+ADD_BATCH = 1000  # under Chroma's limit for one call
 
 
 class TFEmbeddingFunction:
@@ -66,25 +70,21 @@ class TFEmbeddingFunction:
 def get_embedding_function():
     """Pick the embedder named by ``EMBEDDER``.
 
-    - ``auto`` (default): sentence-transformers if installed, else hashing
-    - ``onnx``: all-MiniLM-L6-v2 through Chroma's ONNX runtime, without torch
+    - ``auto`` (default): all-MiniLM-L6-v2, through sentence-transformers if that
+      is installed and ONNX Runtime otherwise
+    - ``onnx``: all-MiniLM-L6-v2 through ONNX Runtime, without torch
     - ``hash``: offline character n-gram hashing, no download
     """
     choice = os.getenv("EMBEDDER", "auto").lower()
     if choice == "hash":
         return TFEmbeddingFunction()
-    if choice == "onnx":
-        return embedding_functions.ONNXMiniLM_L6_V2()
-    if choice != "auto":
+    if choice not in ("auto", "onnx"):
         raise ValueError(f"EMBEDDER must be auto, onnx or hash, not {choice!r}")
-    try:
-        import sentence_transformers  # noqa: F401
-
+    if choice == "auto" and importlib.util.find_spec("sentence_transformers"):
         return embedding_functions.SentenceTransformerEmbeddingFunction(
             model_name="all-MiniLM-L6-v2"
         )
-    except ImportError:
-        return TFEmbeddingFunction()
+    return embedding_functions.ONNXMiniLM_L6_V2()
 
 
 class Ingester:
@@ -122,35 +122,42 @@ class Ingester:
         return self.ingest_text(self._read_file(path), source_id)
 
     def ingest_text(self, text: str, source_id: str) -> int:
-        chunks = self._chunk(text)
-        # Replace the source's old chunks, so re-ingesting an edited or shortened
-        # file leaves nothing stale behind.
-        self.collection.delete(where={"source": source_id})
-        if not chunks:
+        return self.ingest_texts({source_id: text})
+
+    def ingest_texts(self, texts: dict[str, str]) -> int:
+        """Index ``{source_id: text}``, replacing what each source held before."""
+        if not texts:
             return 0
-        # The checksum makes edited text a new id, which tells the engine's
-        # cached keyword index to rebuild.
-        ids = [
-            f"{source_id}-{i}-{zlib.crc32(c.encode('utf-8')):08x}"
-            for i, c in enumerate(chunks)
-        ]
-        self.collection.add(
-            ids=ids,
-            documents=chunks,
-            metadatas=[{"source": source_id, "chunk": i} for i in range(len(chunks))],
-        )
-        return len(chunks)
+        ids, documents, metadatas = [], [], []
+        for source_id, text in texts.items():
+            for i, chunk in enumerate(self._chunk(text)):
+                # The checksum makes edited text a new id, which tells the engine's
+                # cached keyword index to rebuild.
+                ids.append(f"{source_id}-{i}-{zlib.crc32(chunk.encode('utf-8')):08x}")
+                documents.append(chunk)
+                metadatas.append({"source": source_id, "chunk": i})
+        # Remove the old chunks first, so re-ingesting an edited or shortened file
+        # leaves nothing stale behind.
+        sources = list(texts)
+        for start in range(0, len(sources), ADD_BATCH):
+            self.collection.delete(where={"source": {"$in": sources[start : start + ADD_BATCH]}})
+        for start in range(0, len(ids), ADD_BATCH):
+            part = slice(start, start + ADD_BATCH)
+            self.collection.add(
+                ids=ids[part], documents=documents[part], metadatas=metadatas[part]
+            )
+        return len(ids)
 
     def ingest_path(self, path: str) -> int:
-        total = 0
         if os.path.isfile(path):
             return self.ingest_file(path, os.path.basename(path))
+        texts = {}
         for root, _, files in os.walk(path):
             for name in sorted(files):
-                if name.endswith((".txt", ".md", ".pdf")):
+                if name.endswith(EXTENSIONS):
                     full = os.path.join(root, name)
-                    total += self.ingest_file(full, os.path.relpath(full, path))
-        return total
+                    texts[os.path.relpath(full, path)] = self._read_file(full)
+        return self.ingest_texts(texts)
 
     def count(self) -> int:
         return self.collection.count()
