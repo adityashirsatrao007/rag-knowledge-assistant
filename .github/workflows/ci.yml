@@ -1,5 +1,8 @@
 name: CI
 
+permissions:
+  contents: read
+
 on:
   push:
     branches: [main]
@@ -13,9 +16,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install core deps (offline-friendly)
-        run: |
-          pip install --upgrade pip
-          pip install chromadb fastapi pypdf rank-bm25 numpy pytest httpx
-      - name: Run RAG smoke test
-        run: pytest tests/ -q
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - name: Tests (no model downloads)
+        run: pytest -q
