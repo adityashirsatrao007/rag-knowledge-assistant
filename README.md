@@ -15,7 +15,7 @@ Ask questions about your own documents and get answers that cite the passage the
 | --- | --- |
 | Right paragraph ranked first, 1,000 SQuAD questions | 75.2% with BM25, 75.7% with hybrid search, **88.6% with reranking** |
 | Right paragraph in the top five | **98.2%** |
-| Questions the documents don't cover, declined | **86%** without an LLM |
+| Questions the documents don't cover, declined | **88%** with a local 3B model |
 
 Built with FastAPI, Chroma, BM25, ONNX Runtime and Docker. No torch needed.
 
@@ -107,19 +107,22 @@ Two public datasets with the same embedding model (all-MiniLM-L6-v2). Brackets a
 - On SciFact it makes no clear difference: the interval for the nDCG@10 gain (-0.011 to 0.037) includes zero. The reranker was trained on web search questions, not scientific claims.
 - SQuAD questions were written while looking at the paragraph, so they share words with it. That flatters BM25 compared with real user questions.
 - This BM25 is simpler than the one in the [BEIR paper](https://arxiv.org/abs/2104.08663), which reports nDCG@10 of 0.665 on SciFact. It has no stemming and searches 700-character chunks.
+- Reranking costs time: a median of 483 ms per SQuAD question on a 4-core CPU, against 67 ms for hybrid search (200 questions). That is why it is off by default.
 - Without the embedding model, the offline hashing embedder (`EMBEDDER=hash`) drags hybrid recall@1 down to 0.515, below plain BM25. It exists for tests.
 
 ### Answers and citations
 
 Eight of SQuAD's 48 articles are left out of the index. Questions about the rest should be answered and cited, and questions about those eight should be declined.
 
-| | No LLM (quotes a sentence) |
-| --- | --- |
-| Questions | 200 covered, 200 not |
-| Right answer, of covered questions | 70% (63 to 76) |
-| Cites the right paragraph, of covered questions | 78% (72 to 84) |
-| Attempts an answer, of covered questions | 84% (78 to 89) |
-| Declines, of questions not covered | 86% (82 to 91) |
+| | No LLM (quotes a sentence) | Qwen2.5-3B, 4-bit, on a CPU |
+| --- | --- | --- |
+| Questions | 200 covered, 200 not | 75 covered, 75 not |
+| Right answer, of covered questions | 70% (63 to 76) | 75% (64 to 84) |
+| Cites the right paragraph, of covered questions | 78% (72 to 84) | 88% (81 to 95) |
+| Attempts an answer, of covered questions | 84% (78 to 89) | 96% (91 to 100) |
+| Declines, of questions not covered | 86% (82 to 91) | 88% (80 to 95) |
+
+The model column has fewer questions, so its intervals are wide and mostly overlap with plain quoting. The model answers more often, and when it should have declined it usually leaned on a loosely related passage. In a few replies it gave only a citation, and the service quoted a sentence instead.
 
 "Right answer" means the reply contains SQuAD's answer text, so a correct paraphrase counts as wrong. The cut-off for declining without an LLM, and the LLM prompt, were chosen on separate questions (`--split tune`). Every reply is in [`results/`](results/).
 
